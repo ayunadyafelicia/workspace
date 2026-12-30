@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Felicia Ayunadya - Magang Workspace, Kartografi dan Penginderaan Jauh">
+    <title>Felicia Ayunadya — Workspace</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-logo">F</div>
+            <div>
+                <h2>felicia</h2>
+                <span>WORKSPACE</span>
+            </div>
+        </div>
+
+        <div class="workspace-profile">
+            <div class="profile-avatar">F</div>
+            <div class="workspace-info">
+                <strong>Felicia Ayunadya</strong>
+                <small>Kartografi dan Penginderaan Jauh</small>
+            </div>
+        </div>
+
+        <div class="menu-label">MENU UTAMA</div>
+
+        <nav class="navigation">
+            <a href="#beranda" class="nav-link active" data-page="beranda">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Beranda</span>
+            </a>
+
+            <a href="#arsip" class="nav-link" data-page="arsip">
+                <i data-lucide="folder-open"></i>
+                <span>Pekerjaan</span>
+                <span class="nav-count" id="jobCount">0</span>
+            </a>
+
+            <a href="#todo" class="nav-link" data-page="todo">
+                <i data-lucide="list-checks"></i>
+                <span>To-do list</span>
+                <span class="nav-count" id="todoCount">0</span>
+            </a>
+
+            <a href="#terakhir" class="nav-link" data-page="terakhir">
+                <i data-lucide="clock-3"></i>
+                <span>Terakhir dibuka</span>
+            </a>
+
+            <a href="#berbintang" class="nav-link" data-page="berbintang">
+                <i data-lucide="star"></i>
+                <span>Berbintang</span>
+            </a>
+        </nav>
+
+        <div class="menu-label folder-label">FOLDER PEKERJAAN</div>
+
+        <div class="sidebar-folders" id="sidebarFolders">
+            <a href="#arsip" class="folder-link" data-category="Administrasi">
+                <i data-lucide="folder"></i>
+                <span>Administrasi</span>
+                <small id="countAdministrasi">0</small>
+            </a>
+
+            <a href="#arsip" class="folder-link" data-category="Laporan Magang">
+                <i data-lucide="folder"></i>
+                <span>Laporan Magang</span>
+                <small id="countLaporan">0</small>
+            </a>
+
+            <a href="#arsip" class="folder-link" data-category="Data dan Analisis">
+                <i data-lucide="folder"></i>
+                <span>Data dan Analisis</span>
+                <small id="countAnalisis">0</small>
+            </a>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="sidebar-bottom">
+
+            <div class="contact-card">
+                <div class="contact-heading">
+                    <i data-lucide="mail"></i>
+                    <strong>CONTACT</strong>
+                </div>
+
+                <p>Email</p>
+
+                <a href="mailto:ayunadyafelicia@gmail.com">
+                    ayunadyafelicia@gmail.com
+                </a>
+
+                <a class="connect-link" href="mailto:ayunadyafelicia@gmail.com">
+                    Let's Connect <i data-lucide="arrow-up-right"></i>
+                </a>
+            </div>
+
+            <a href="#kritik" class="help-link" data-page="kritik">
+                <i data-lucide="message-square-text"></i>
+                <span>Kritik dan Saran</span>
+            </a>
+
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <span class="top-eyebrow">WORKSPACE</span>
+                <h3 id="pageTitle">Beranda</h3>
+            </div>
+
+            <div class="top-actions">
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="globalSearch"
+                        placeholder="Cari pekerjaan atau folder...">
+                    <span>⌘ K</span>
+                </div>
+
+                <div class="user-avatar">F</div>
+            </div>
+        </header>
+
+
+        <!-- PAGE: BERANDA -->
+        <section class="page active" id="beranda">
+
+            <div class="welcome-section">
+                <div>
+                    <div class="date-label" id="currentDate"></div>
+                    <h1>Halo, saya Felicia Ayunadya.</h1>
+                    <p>
+                        Selamat datang di ruang dokumentasi kegiatan dan
+                        pengalaman magang saya.
+                    </p>
+                </div>
+            </div>
+
+            <!-- PROFILE -->
+            <div class="profile-card">
+
+                <div class="profile-cover">
+                    <div class="cover-decoration"></div>
+                </div>
+
+                <div class="profile-content">
+
+                    <div class="profile-photo">F</div>
+
+                    <div class="profile-details">
+                        <div class="profile-name-row">
+                            <div>
+                                <h2>Felicia Ayunadya</h2>
+                                <p>Mahasiswa Kartografi dan Penginderaan Jauh</p>
+                            </div>
+
+                            <span class="status-badge">
+                                <span></span> Internship
+                            </span>
+                        </div>
+
+                        <div class="profile-divider"></div>
+
+                        <div class="profile-information">
+
+                            <div class="info-item">
+                                <span>PROGRAM STUDI</span>
+                                <strong>Kartografi dan Penginderaan Jauh</strong>
+                            </div>
+
+                            <div class="info-item">
+                                <span>PERUSAHAAN</span>
+                                <strong>Satria Jaya Sultra (SJS)</strong>
+                            </div>
+
+                            <div class="info-item">
+                                <span>FOKUS KEGIATAN</span>
+                                <strong>Geospasial dan Analisis Data</strong>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="section-heading">
+                <div>
+                    <h2>Ringkasan Workspace</h2>
+                    <p>Gambaran aktivitas dan dokumentasi magang.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i data-lucide="briefcase-business"></i>
+                    </div>
+                    <div>
+                        <span>Total pekerjaan</span>
+                        <h2 id="totalJobs">0</h2>
+                        <small>Dokumentasi kegiatan magang</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i data-lucide="folder"></i>
+                    </div>
+                    <div>
+                        <span>Kategori pekerjaan</span>
+                        <h2>3</h2>
+                        <small>Folder terorganisasi</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i data-lucide="check-circle"></i>
+                    </div>
+                    <div>
+                        <span>Tugas selesai</span>
+                        <h2 id="completedTasks">0</h2>
+                        <small>Agenda yang telah diselesaikan</small>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- COMPANY -->
+            <div class="section-heading">
+                <div>
+                    <h2>Tempat Magang</h2>
+                    <p>Instansi tempat saya melaksanakan kegiatan magang.</p>
+                </div>
+            </div>
+
+            <div class="company-card">
+
+                <div class="company-logo">SJS</div>
+
+                <div class="company-info">
+                    <span class="company-tag">INTERNSHIP EXPERIENCE</span>
+                    <h2>Satria Jaya Sultra</h2>
+                    <p>
+                        SJS menjadi tempat pelaksanaan kegiatan magang,
+                        pembelajaran profesional, serta pengembangan
+                        keterampilan selama masa internship.
+                    </p>
+                </div>
+
+                <div class="company-side">
+                    <i data-lucide="building-2"></i>
+                    <span>Perusahaan Magang</span>
+                </div>
+
+            </div>
+
+
+            <!-- SKILL CHART -->
+            <div class="section-heading skill-heading">
+                <div>
+                    <h2>Skill Development</h2>
+                    <p>Perkembangan keterampilan selama kegiatan magang.</p>
+                </div>
+
+                <span class="chart-label">SKILL PROGRESS</span>
+            </div>
+
+            <div class="chart-card">
+
+                <div class="chart-description">
+                    <div>
+                        <h3>Perkembangan Kompetensi</h3>
+                        <p>Visualisasi tingkat penguasaan keterampilan.</p>
+                    </div>
+                    <i data-lucide="chart-no-axes-column-increasing"></i>
+                </div>
+
+                <div class="skill-list" id="skillChart">
+
+                    <div class="skill-row">
+                        <div class="skill-name">
+                            <span>ArcGIS</span>
+                            <strong>75%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width:75%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-row">
+                        <div class="skill-name">
+                            <span>QGIS</span>
+                            <strong>80%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width:80%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-row">
+                        <div class="skill-name">
+                            <span>Google Earth Engine</span>
+                            <strong>65%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width:65%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-row">
+                        <div class="skill-name">
+                            <span>Microsoft Office</span>
+                            <strong>85%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width:85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-row">
+                        <div class="skill-name">
+                            <span>Analisis Data Spasial</span>
+                            <strong>70%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width:70%"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="chart-note">
+                    <i data-lucide="info"></i>
+                    Persentase merupakan ilustrasi tingkat penguasaan
+                    keterampilan dan dapat disesuaikan dengan perkembangan aktual.
+                </div>
+
+            </div>
+
+
+            <!-- QUICK ACCESS -->
+            <div class="section-heading">
+                <div>
+                    <h2>Akses Cepat</h2>
+                    <p>Lanjutkan aktivitas tanpa mencari dari awal.</p>
+                </div>
+            </div>
+
+            <div class="quick-grid">
+
+                <a href="#arsip" class="quick-card" data-page="arsip">
+                    <div class="quick-icon blue">
+                        <i data-lucide="folder-open"></i>
+                    </div>
+                    <div>
+                        <strong>Pekerjaan</strong>
+                        <small>Lihat hasil pekerjaan</small>
+                    </div>
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+                <a href="#todo" class="quick-card" data-page="todo">
+                    <div class="quick-icon orange">
+                        <i data-lucide="list-checks"></i>
+                    </div>
+                    <div>
+                        <strong>To-do list</strong>
+                        <small>Lihat agenda kegiatan</small>
+                    </div>
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+                <a href="#berbintang" class="quick-card" data-page="berbintang">
+                    <div class="quick-icon yellow">
+                        <i data-lucide="star"></i>
+                    </div>
+                    <div>
+                        <strong>Berbintang</strong>
+                        <small>Pekerjaan penting</small>
+                    </div>
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGE: ARSIP PEKERJAAN -->
+        <section class="page" id="arsip">
+
+            <div class="page-intro">
+                <div>
+                    <h1>Pekerjaan yang Telah Dikerjakan</h1>
+                    <p>
+                        Kumpulan dokumentasi hasil pekerjaan selama
+                        melaksanakan kegiatan magang di SJS.
+                    </p>
+                </div>
+            </div>
+
+            <div class="archive-toolbar">
+
+                <div class="filter-box">
+                    <i data-lucide="folder"></i>
+                    <select id="categoryFilter">
+                        <option value="Semua folder">Semua folder</option>
+                        <option value="Administrasi">Administrasi</option>
+                        <option value="Laporan Magang">Laporan Magang</option>
+                        <option value="Data dan Analisis">Data dan Analisis</option>
+                    </select>
+                </div>
+
+                <span id="archiveCount">0 pekerjaan</span>
+
+            </div>
+
+            <div class="file-grid" id="fileGrid"></div>
+
+            <div class="empty-state" id="archiveEmpty">
+                <div class="empty-icon">
+                    <i data-lucide="folder-open"></i>
+                </div>
+                <h3>Belum ada pekerjaan</h3>
+                <p>Dokumentasi pekerjaan akan ditampilkan di sini.</p>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE: TODO -->
+        <section class="page" id="todo">
+
+            <div class="page-intro">
+                <div>
+                    <h1>To-do List</h1>
+                    <p>Daftar kegiatan yang perlu dilakukan selama magang.</p>
+                </div>
+            </div>
+
+            <div class="todo-summary">
+                <div>
+                    <span>Total agenda</span>
+                    <strong id="todoTotal">0</strong>
+                </div>
+                <div>
+                    <span>Selesai</span>
+                    <strong id="todoDone">0</strong>
+                </div>
+                <div>
+                    <span>Belum selesai</span>
+                    <strong id="todoRemaining">0</strong>
+                </div>
+            </div>
+
+            <div class="todo-container">
+                <div class="todo-heading">
+                    <h3>Agenda Kegiatan</h3>
+                    <span>Daftar agenda magang</span>
+                </div>
+
+                <div id="todoList"></div>
+
+                <div class="empty-state" id="todoEmpty">
+                    <div class="empty-icon">
+                        <i data-lucide="calendar-check"></i>
+                    </div>
+                    <h3>Belum ada agenda</h3>
+                    <p>Agenda kegiatan akan ditampilkan di sini.</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE: TERAKHIR DIBUKA -->
+        <section class="page" id="terakhir">
+
+            <div class="page-intro">
+                <div>
+                    <h1>Terakhir Dibuka</h1>
+                    <p>Akses kembali pekerjaan yang sebelumnya kamu buka.</p>
+                </div>
+            </div>
+
+            <div class="file-grid" id="recentGrid"></div>
+
+            <div class="empty-state" id="recentEmpty">
+                <div class="empty-icon">
+                    <i data-lucide="clock"></i>
+                </div>
+                <h3>Belum ada aktivitas</h3>
+                <p>Pekerjaan yang dibuka akan muncul di sini.</p>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE: BERBINTANG -->
+        <section class="page" id="berbintang">
+
+            <div class="page-intro">
+                <div>
+                    <h1>Berbintang</h1>
+                    <p>Kumpulan pekerjaan penting yang ditandai.</p>
+                </div>
+            </div>
+
+            <div class="file-grid" id="starGrid"></div>
+
+            <div class="empty-state" id="starEmpty">
+                <div class="empty-icon">
+                    <i data-lucide="star"></i>
+                </div>
+                <h3>Belum ada pekerjaan pilihan</h3>
+                <p>Belum ada pekerjaan yang ditandai sebagai penting.</p>
+            </div>
+
+        </section>
+
+
+        <!-- PAGE: KRITIK DAN SARAN -->
+        <section class="page" id="kritik">
+
+            <div class="page-intro">
+                <div>
+                    <h1>Kritik dan Saran</h1>
+                    <p>
+                        Setiap masukan sangat berarti untuk pengembangan
+                        workspace ini.
+                    </p>
+                </div>
+            </div>
+
+            <div class="feedback-layout">
+
+                <div class="feedback-info">
+                    <div class="feedback-icon">
+                        <i data-lucide="message-circle-heart"></i>
+                    </div>
+
+                    <h2>We value your feedback.</h2>
+
+                    <p>
+                        Silakan sampaikan kritik, saran, maupun pendapat
+                        mengenai tampilan dan dokumentasi workspace ini.
+                    </p>
+
+                    <div class="feedback-contact">
+                        <i data-lucide="mail"></i>
+                        <span>ayunadyafelicia@gmail.com</span>
+                    </div>
+                </div>
+
+                <div class="feedback-form-card">
+
+                    <h3>Kirimkan Masukan</h3>
+                    <p>Isi formulir berikut untuk menyampaikan pendapat.</p>
+
+                    <form id="feedbackForm">
+
+                        <label for="feedbackName">Nama</label>
+                        <input type="text" id="feedbackName"
+                            placeholder="Masukkan nama" required>
+
+                        <label for="feedbackType">Jenis masukan</label>
+                        <select id="feedbackType" required>
+                            <option value="">Pilih jenis masukan</option>
+                            <option value="Kritik">Kritik</option>
+                            <option value="Saran">Saran</option>
+                            <option value="Apresiasi">Apresiasi</option>
+                        </select>
+
+                        <label for="feedbackMessage">Pesan</label>
+                        <textarea id="feedbackMessage"
+                            rows="5"
+                            placeholder="Tuliskan kritik atau saran..."
+                            required></textarea>
+
+                        <button type="submit" class="primary-button">
+                            <i data-lucide="send"></i>
+                            Kirim Masukan
+                        </button>
+
+                    </form>
+
+                    <div class="feedback-notice" id="feedbackNotice"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <span>FELICIA AYUNADYA — WORKSPACE</span>
+            <span>Kartografi dan Penginderaan Jauh</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
