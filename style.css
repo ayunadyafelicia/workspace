@@ -1,7 +1,7 @@
 
 /* =========================================
-   FELICIA AYUNADYA WORKSPACE
-   MAIN STYLESHEET
+   FELICIA AYUNADYA — WORKSPACE
+   COMPLETE STYLESHEET
 ========================================= */
 
 :root {
@@ -24,6 +24,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'DM Sans', sans-serif;
     background: var(--background);
@@ -31,7 +35,10 @@ body {
     font-size: 14px;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
     font: inherit;
 }
 
@@ -44,10 +51,16 @@ a {
     color: inherit;
 }
 
+
+/* =========================================
+   APP CONTAINER
+========================================= */
+
 .app-container {
     display: flex;
     min-height: 100vh;
 }
+
 
 /* =========================================
    SIDEBAR
@@ -89,12 +102,13 @@ a {
     align-items: center;
     font-size: 21px;
     font-weight: 800;
+    flex-shrink: 0;
 }
 
 .brand h2 {
     font-size: 19px;
     font-weight: 800;
-    letter-spacing: -0.5px;
+    letter-spacing: -.5px;
 }
 
 .brand span {
@@ -109,8 +123,8 @@ a {
     display: flex;
     align-items: center;
     gap: 10px;
-    background: rgba(83, 139, 201, 0.23);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(83,139,201,.23);
+    border: 1px solid rgba(255,255,255,.08);
     padding: 12px;
     border-radius: 13px;
     margin-bottom: 27px;
@@ -127,6 +141,7 @@ a {
     align-items: center;
     font-weight: 800;
     font-size: 16px;
+    flex-shrink: 0;
 }
 
 .mini-info {
@@ -186,7 +201,7 @@ a {
 
 .nav-item:hover,
 .folder-link:hover {
-    background: rgba(255,255,255,0.08);
+    background: rgba(255,255,255,.08);
     color: white;
 }
 
@@ -212,11 +227,14 @@ a {
 }
 
 .folder-link.selected {
-    background: rgba(255,255,255,0.09);
+    background: rgba(255,255,255,.09);
     color: white;
 }
 
-/* CONTACT SIDEBAR */
+
+/* =========================================
+   SIDEBAR CONTACT
+========================================= */
 
 .sidebar-contact {
     margin-top: 52px;
@@ -296,8 +314,9 @@ a {
     letter-spacing: 1px;
 }
 
+
 /* =========================================
-   MAIN CONTENT AND TOPBAR
+   MAIN CONTENT
 ========================================= */
 
 .main-content {
@@ -305,6 +324,11 @@ a {
     margin-left: 250px;
     min-height: 100vh;
 }
+
+
+/* =========================================
+   TOPBAR
+========================================= */
 
 .topbar {
     height: 78px;
@@ -366,6 +390,7 @@ a {
     outline: none;
     font-size: 11px;
     color: var(--text);
+    min-width: 0;
 }
 
 .search-box input::placeholder {
@@ -388,7 +413,9 @@ a {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-shrink: 0;
 }
+
 
 /* =========================================
    PAGE LAYOUT
@@ -461,6 +488,7 @@ a {
     font-size: 27px;
 }
 
+
 /* =========================================
    PROFILE CARD
 ========================================= */
@@ -477,7 +505,7 @@ a {
     height: 120px;
     position: relative;
     overflow: hidden;
-    background: linear-gradient(115deg, #193d66, #2c6198, #4388c5);
+    background: linear-gradient(115deg,#193d66,#2c6198,#4388c5);
 }
 
 .cover-decoration {
@@ -556,6 +584,7 @@ a {
     line-height: 1.6;
 }
 
+
 /* =========================================
    CONTENT SECTIONS
 ========================================= */
@@ -591,11 +620,10 @@ a {
     font-weight: 700;
 }
 
-.text-button:hover {
-    color: #1b54bb;
-}
 
-/* SKILL */
+/* =========================================
+   SKILL
+========================================= */
 
 .skill-card {
     background: white;
@@ -653,7 +681,10 @@ a {
     margin-top: 9px;
 }
 
-/* COMPANY */
+
+/* =========================================
+   COMPANY
+========================================= */
 
 .company-card {
     background: white;
@@ -670,7 +701,7 @@ a {
     width: 62px;
     height: 62px;
     border-radius: 14px;
-    background: linear-gradient(140deg, #1d4674, #3c78b3);
+    background: linear-gradient(140deg,#1d4674,#3c78b3);
     color: white;
     display: flex;
     align-items: center;
@@ -678,6 +709,7 @@ a {
     font-size: 18px;
     font-weight: 800;
     letter-spacing: 1px;
+    flex-shrink: 0;
 }
 
 .company-information h3 {
@@ -691,13 +723,14 @@ a {
     font-size: 11px;
 }
 
+
 /* =========================================
-   FILE CARDS
+   FILE GRID
 ========================================= */
 
 .file-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 14px;
 }
 
@@ -714,7 +747,7 @@ a {
 .file-card:hover {
     transform: translateY(-3px);
     border-color: #d5e2f4;
-    box-shadow: 0 8px 24px rgba(34, 68, 111, .08);
+    box-shadow: 0 8px 24px rgba(34,68,111,.08);
 }
 
 .file-card-top {
@@ -752,7 +785,8 @@ a {
     gap: 8px;
 }
 
-.file-actions button {
+.file-actions button,
+.star-button {
     border: none;
     background: transparent;
     color: #a6b1bf;
@@ -761,7 +795,12 @@ a {
 }
 
 .file-actions button:hover,
-.file-actions button.starred {
+.file-actions button.starred,
+.star-button.selected {
+    color: #e8b43f;
+}
+
+.star-button.selected i {
     color: #e8b43f;
 }
 
@@ -770,6 +809,12 @@ a {
     line-height: 1.6;
     overflow-wrap: anywhere;
     margin-bottom: 8px;
+}
+
+.file-card > p {
+    font-size: 10px;
+    color: #929eae;
+    line-height: 1.7;
 }
 
 .file-card .file-folder {
@@ -801,20 +846,29 @@ a {
     white-space: nowrap;
 }
 
+.file-open:hover {
+    color: #1b54bb;
+}
+
+
 /* =========================================
    EMPTY STATE
 ========================================= */
 
 .empty-state {
+    display: none;
     background: white;
     border: 1px solid var(--border);
     border-radius: 14px;
-    display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: 55px 20px;
     text-align: center;
+}
+
+.empty-state.show {
+    display: flex;
 }
 
 .large-empty {
@@ -846,6 +900,7 @@ a {
 }
 
 .empty-inline {
+    display: none;
     grid-column: 1 / -1;
     background: white;
     border: 1px solid var(--border);
@@ -856,12 +911,17 @@ a {
     font-size: 12px;
 }
 
+.empty-inline.show {
+    display: block;
+}
+
 .empty-inline i {
     display: block;
     font-size: 23px;
     margin-bottom: 14px;
     color: #9db5d5;
 }
+
 
 /* =========================================
    ARCHIVE TOOLBAR
@@ -904,6 +964,58 @@ a {
     font-size: 10px;
 }
 
+
+/* =========================================
+   TODO LIST
+========================================= */
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+    margin-bottom: 12px;
+}
+
+.todo-item input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--blue);
+    flex-shrink: 0;
+}
+
+.todo-item-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.todo-item-content strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.todo-item-content small {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.todo-item.completed strong {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.todo-status {
+    color: var(--green);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+
 /* =========================================
    FEEDBACK
 ========================================= */
@@ -916,7 +1028,7 @@ a {
 }
 
 .feedback-information {
-    background: linear-gradient(150deg, #173b66, #265a8c);
+    background: linear-gradient(150deg,#173b66,#265a8c);
     color: white;
     border-radius: 15px;
     padding: 30px 26px;
@@ -1063,7 +1175,16 @@ a {
     margin-right: 4px;
 }
 
-/* SUCCESS */
+#feedbackNotice {
+    margin-top: 12px;
+    color: var(--green);
+    font-size: 11px;
+}
+
+
+/* =========================================
+   SUCCESS MESSAGE
+========================================= */
 
 .success-message {
     display: none;
@@ -1105,6 +1226,7 @@ a {
     max-width: 280px;
 }
 
+
 /* =========================================
    FOOTER
 ========================================= */
@@ -1124,8 +1246,9 @@ a {
     letter-spacing: 1px;
 }
 
+
 /* =========================================
-   RESPONSIVE
+   RESPONSIVE TABLET
 ========================================= */
 
 @media (max-width: 1100px) {
@@ -1153,6 +1276,11 @@ a {
     }
 
 }
+
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
 
 @media (max-width: 760px) {
 
@@ -1237,6 +1365,11 @@ a {
 
 }
 
+
+/* =========================================
+   RESPONSIVE SMALL MOBILE
+========================================= */
+
 @media (max-width: 450px) {
 
     .topbar-right {
@@ -1290,7 +1423,16 @@ a {
         gap: 12px;
     }
 
+    .todo-item {
+        align-items: flex-start;
+    }
+
+    .todo-status {
+        display: none;
+    }
+
 }
+
 
 /* =========================================
    SCROLLBAR
@@ -1313,8 +1455,9 @@ a {
     background: #aebdce;
 }
 
+
 /* =========================================
-   BUTTON AND FORM STATES
+   FOCUS STATES
 ========================================= */
 
 button:focus-visible,
