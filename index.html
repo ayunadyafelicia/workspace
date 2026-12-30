@@ -3,20 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Felicia Ayunadya Workspace - Dokumentasi pekerjaan, pengalaman, dan perjalanan profesional.">
-
+    <meta name="description" content="Felicia Ayunadya Workspace - Dokumentasi pekerjaan dan pengalaman magang.">
     <title>Felicia Ayunadya — Workspace</title>
 
     <link rel="stylesheet" href="style.css">
 
-    <!-- Font standar -->
+    <!-- FONT: ARIAL -->
     <style>
-        * {
-            font-family: Arial, Helvetica, sans-serif;
+        body,
+        body *:not(i):not(svg):not([class*="fa-"]) {
+            font-family: Arial, Helvetica, sans-serif !important;
         }
     </style>
 
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
@@ -59,12 +58,12 @@
 
             <button class="nav-item" data-page="todo">
                 <i class="fa-solid fa-list-check"></i>
-                <span>To-do List</span>
+                <span>To-do list</span>
             </button>
 
             <button class="nav-item" data-page="terakhir">
                 <i class="fa-regular fa-clock"></i>
-                <span>Terakhir Dibuka</span>
+                <span>Terakhir dibuka</span>
             </button>
 
             <button class="nav-item" data-page="berbintang">
@@ -74,7 +73,6 @@
 
         </nav>
 
-        <!-- FOLDER -->
         <div class="menu-heading folder-heading">FOLDER PEKERJAAN</div>
 
         <nav class="folder-navigation">
@@ -82,6 +80,11 @@
             <button class="folder-link" data-folder="Project">
                 <i class="fa-solid fa-folder"></i>
                 <span>Project</span>
+            </button>
+
+            <button class="folder-link" data-folder="Laporan Magang">
+                <i class="fa-solid fa-folder"></i>
+                <span>Laporan Magang</span>
             </button>
 
             <button class="folder-link" data-folder="Data dan Analisis">
@@ -104,19 +107,12 @@
 
             <div class="contact-divider"></div>
 
-            <a
-                class="connect-link"
-                href="https://mail.google.com/mail/u/1/#inbox?compose=new"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                Let's Connect
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <a class="connect-link" href="mailto:ayunadyafelicia@gmail.com">
+                Let's Connect <i class="fa-solid fa-arrow-up-right-from-square"></i>
             </a>
 
         </div>
 
-        <!-- KRITIK DAN SARAN -->
         <button class="nav-item suggestion-link" data-page="kritik">
             <i class="fa-regular fa-comment-dots"></i>
             <span>Kritik dan Saran</span>
@@ -145,13 +141,11 @@
 
                 <div class="search-box">
                     <i class="fa-solid fa-magnifying-glass"></i>
-
                     <input
                         type="search"
                         id="global-search"
                         placeholder="Cari pekerjaan atau folder..."
                     >
-
                     <span class="search-shortcut">⌘ K</span>
                 </div>
 
@@ -165,23 +159,16 @@
         <!-- PAGE CONTENT -->
         <div class="page-content">
 
-
-            <!-- =========================
-                 BERANDA
-            ========================== -->
+            <!-- BERANDA -->
             <section class="page-section active" id="page-beranda">
 
                 <div class="welcome-section">
                     <div>
-                        <span class="eyebrow" id="current-date">
-                            PERSONAL WORKSPACE
-                        </span>
-
+                        <span class="eyebrow" id="current-date">PERSONAL WORKSPACE</span>
                         <h1>Halo, saya Felicia Ayunadya.</h1>
-
                         <p>
-                            Ini merupakan wadah dokumentasi pekerjaan,
-                            pengalaman dan perjalanan profesional saya.
+                            Selamat datang di ruang dokumentasi kegiatan
+                            dan pengalaman magang saya.
                         </p>
                     </div>
                 </div>
@@ -201,15 +188,17 @@
                         <div class="profile-main-info">
                             <div>
                                 <h2>Felicia Ayunadya</h2>
-                                <p>Kartografi dan Penginderaan Jauh</p>
+                                <p>Personal Workspace</p>
                             </div>
                         </div>
 
                         <div class="profile-details">
 
                             <div class="detail-item">
-                                <span>STATUS</span>
-                                <strong>Status Mahasiswa Aktif</strong>
+                                <span>PROGRAM STUDI</span>
+                                <strong>
+                                    Kartografi dan Penginderaan Jauh
+                                </strong>
                             </div>
 
                             <div class="detail-item">
@@ -218,8 +207,8 @@
                             </div>
 
                             <div class="detail-item">
-                                <span>FOKUS</span>
-                                <strong>Kartografi dan Penginderaan Jauh</strong>
+                                <span>PERUSAHAAN</span>
+                                <strong>Satria Jaya Sultra (SJS)</strong>
                             </div>
 
                         </div>
@@ -229,142 +218,35 @@
                 </div>
 
 
-                <!-- SKILLS -->
+                <!-- SKILL -->
                 <div class="content-section">
 
                     <div class="section-heading">
                         <div>
-                            <h2>Skills</h2>
+                            <h2>Skill</h2>
                             <p>
-                                Kemampuan dan perangkat yang digunakan
-                                dalam pengolahan data serta pekerjaan geospasial.
+                                Skill yang berkembang selama kegiatan magang.
                             </p>
                         </div>
                     </div>
 
-                    <div class="skills-container">
+                    <div class="skill-card">
 
-                        <!-- MICROSOFT EXCEL -->
-                        <div class="skill-card">
-
-                            <div class="skill-icon">
-                                <i class="fa-solid fa-file-excel"></i>
-                            </div>
-
-                            <div class="skill-information">
-                                <div class="skill-title">
-                                    <h3>Microsoft Excel</h3>
-                                    <span class="skill-status">Berkembang</span>
-                                </div>
-
-                                <p>
-                                    Pengolahan, pengelolaan, penyusunan,
-                                    dan visualisasi data menggunakan Microsoft Excel.
-                                </p>
-                            </div>
-
+                        <div class="skill-icon">
+                            <i class="fa-solid fa-file-excel"></i>
                         </div>
 
-
-                        <!-- ARCGIS -->
-                        <div class="skill-card">
-
-                            <div class="skill-icon">
-                                <i class="fa-solid fa-map"></i>
+                        <div class="skill-information">
+                            <div class="skill-title">
+                                <h3>Microsoft Excel</h3>
+                                <span class="skill-status">Berkembang</span>
                             </div>
 
-                            <div class="skill-information">
-                                <div class="skill-title">
-                                    <h3>ArcGIS</h3>
-                                </div>
-
-                                <p>
-                                    Pengolahan data spasial dan analisis geografis.
-                                </p>
-                            </div>
-
-                        </div>
-
-
-                        <!-- QGIS -->
-                        <div class="skill-card">
-
-                            <div class="skill-icon">
-                                <i class="fa-solid fa-earth-asia"></i>
-                            </div>
-
-                            <div class="skill-information">
-                                <div class="skill-title">
-                                    <h3>QGIS</h3>
-                                </div>
-
-                                <p>
-                                    Pengolahan data geospasial dan pembuatan peta.
-                                </p>
-                            </div>
-
-                        </div>
-
-
-                        <!-- GOOGLE EARTH ENGINE -->
-                        <div class="skill-card">
-
-                            <div class="skill-icon">
-                                <i class="fa-solid fa-globe"></i>
-                            </div>
-
-                            <div class="skill-information">
-                                <div class="skill-title">
-                                    <h3>Google Earth Engine (GEE)</h3>
-                                </div>
-
-                                <p>
-                                    Pengolahan citra satelit dan analisis
-                                    penginderaan jauh berbasis cloud.
-                                </p>
-                            </div>
-
-                        </div>
-
-
-                        <!-- AGISOFT -->
-                        <div class="skill-card">
-
-                            <div class="skill-icon">
-                                <i class="fa-solid fa-satellite"></i>
-                            </div>
-
-                            <div class="skill-information">
-                                <div class="skill-title">
-                                    <h3>Agisoft Metashape</h3>
-                                </div>
-
-                                <p>
-                                    Pengolahan data fotogrametri dan
-                                    pemodelan tiga dimensi.
-                                </p>
-                            </div>
-
-                        </div>
-
-
-                        <!-- SURVEYOR -->
-                        <div class="skill-card">
-
-                            <div class="skill-icon">
-                                <i class="fa-solid fa-location-dot"></i>
-                            </div>
-
-                            <div class="skill-information">
-                                <div class="skill-title">
-                                    <h3>Surveyor</h3>
-                                </div>
-
-                                <p>
-                                    Penggunaan Drone, GNSS, dan Theodolite
-                                    untuk kegiatan survei dan pengukuran lapangan.
-                                </p>
-                            </div>
+                            <p>
+                                Pengembangan keterampilan dalam pengolahan,
+                                pengelolaan, dan penyusunan data menggunakan
+                                Microsoft Excel.
+                            </p>
 
                         </div>
 
@@ -373,7 +255,7 @@
                 </div>
 
 
-                <!-- TEMPAT MAGANG -->
+                <!-- INTERNSHIP -->
                 <div class="content-section">
 
                     <div class="section-heading">
@@ -388,60 +270,54 @@
                     <div class="company-card">
 
                         <div class="company-logo">
-
-                            <img
-                                src="logo-sjs.png"
-                                alt="Logo PT Satria Jaya Sultra"
-                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                            >
-
-                            <div class="company-logo-fallback">
-                                SJS
-                            </div>
-
+                            SJS
                         </div>
 
                         <div class="company-information">
-
-                            <span class="eyebrow">
-                                INTERNSHIP EXPERIENCE
-                            </span>
-
-                            <h3>PT Satria Jaya Sultra</h3>
-
-                            <p>Administrasi</p>
-
-                            <p class="company-address">
-                                <i class="fa-solid fa-location-dot"></i>
-                                Jl. Poros Kolaka-Pomalaa, Kel. Lamekongga,
-                                Kec. Ngapa, Kab. Kolaka - Sulawesi Tenggara
-                            </p>
-
+                            <span class="eyebrow">INTERNSHIP EXPERIENCE</span>
+                            <h3>Satria Jaya Sultra</h3>
+                            <p>SJS · Indonesia</p>
                         </div>
 
                     </div>
 
                 </div>
 
+
+                <!-- QUICK DOCUMENTATION -->
+                <div class="content-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Dokumentasi Pekerjaan</h2>
+                            <p>
+                                Beberapa hasil pekerjaan yang telah dikerjakan.
+                            </p>
+                        </div>
+
+                        <button class="text-button" data-page="pekerjaan">
+                            Lihat semua <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                    </div>
+
+                    <div id="home-files" class="file-grid"></div>
+
+                </div>
+
             </section>
 
 
-            <!-- =========================
-                 PEKERJAAN
-            ========================== -->
+            <!-- PEKERJAAN -->
             <section class="page-section" id="page-pekerjaan">
 
                 <div class="page-introduction">
-
                     <span class="eyebrow">WORK ARCHIVE</span>
-
                     <h1>Pekerjaan</h1>
-
                     <p>
-                        Dokumentasi pekerjaan dan hasil kegiatan
-                        yang telah dikerjakan.
+                        Dokumentasi pekerjaan dan hasil kegiatan yang telah
+                        dikerjakan selama magang.
                     </p>
-
                 </div>
 
                 <div class="archive-toolbar">
@@ -452,13 +328,12 @@
                         <select id="folder-filter">
                             <option value="Semua">Semua folder</option>
                             <option value="Project">Project</option>
+                            <option value="Laporan Magang">Laporan Magang</option>
                             <option value="Data dan Analisis">Data dan Analisis</option>
                         </select>
                     </div>
 
-                    <span id="archive-description">
-                        Dokumentasi pekerjaan
-                    </span>
+                    <span id="archive-description">Dokumentasi pekerjaan</span>
 
                 </div>
 
@@ -467,80 +342,43 @@
             </section>
 
 
-            <!-- =========================
-                 TO-DO LIST
-            ========================== -->
+            <!-- TODO -->
             <section class="page-section" id="page-todo">
 
                 <div class="page-introduction">
-
                     <span class="eyebrow">WORK PLANNING</span>
-
-                    <h1>To-do List</h1>
-
+                    <h1>To-do list</h1>
                     <p>
                         Daftar kegiatan dan pekerjaan yang perlu diselesaikan.
                     </p>
-
                 </div>
 
-                <div class="todo-container">
+                <div class="empty-state large-empty">
 
-                    <div class="todo-item">
-
-                        <div class="todo-icon">
-                            <i class="fa-solid fa-database"></i>
-                        </div>
-
-                        <div class="todo-information">
-                            <h3>Input Data di Database SJS</h3>
-                            <p>Penginputan dan pengelolaan data administrasi.</p>
-                        </div>
-
-                        <span class="todo-status">
-                            Belum selesai
-                        </span>
-
+                    <div class="empty-icon">
+                        <i class="fa-solid fa-list-check"></i>
                     </div>
 
+                    <h3>Data belum ada</h3>
 
-                    <div class="todo-item">
-
-                        <div class="todo-icon">
-                            <i class="fa-solid fa-calendar-check"></i>
-                        </div>
-
-                        <div class="todo-information">
-                            <h3>Planner Management</h3>
-                            <p>Perencanaan dan pengelolaan kegiatan.</p>
-                        </div>
-
-                        <span class="todo-status">
-                            Belum selesai
-                        </span>
-
-                    </div>
+                    <p>
+                        Belum terdapat agenda pekerjaan yang ditampilkan.
+                    </p>
 
                 </div>
 
             </section>
 
 
-            <!-- =========================
-                 TERAKHIR DIBUKA
-            ========================== -->
+            <!-- TERAKHIR DIBUKA -->
             <section class="page-section" id="page-terakhir">
 
                 <div class="page-introduction">
-
                     <span class="eyebrow">RECENT ACTIVITY</span>
-
-                    <h1>Terakhir Dibuka</h1>
-
+                    <h1>Terakhir dibuka</h1>
                     <p>
                         Daftar pekerjaan yang pernah dibuka sebelumnya.
                     </p>
-
                 </div>
 
                 <div id="recent-files" class="file-grid"></div>
@@ -548,21 +386,15 @@
             </section>
 
 
-            <!-- =========================
-                 BERBINTANG
-            ========================== -->
+            <!-- BERBINTANG -->
             <section class="page-section" id="page-berbintang">
 
                 <div class="page-introduction">
-
                     <span class="eyebrow">FAVORITES</span>
-
                     <h1>Berbintang</h1>
-
                     <p>
                         Kumpulan pekerjaan yang ditandai sebagai penting.
                     </p>
-
                 </div>
 
                 <div id="favorite-files" class="file-grid"></div>
@@ -570,21 +402,15 @@
             </section>
 
 
-            <!-- =========================
-                 FOLDER
-            ========================== -->
+            <!-- FOLDER -->
             <section class="page-section" id="page-folder">
 
                 <div class="page-introduction">
-
                     <span class="eyebrow">WORK FOLDER</span>
-
                     <h1 id="folder-page-title">Project</h1>
-
                     <p>
-                        Dokumentasi pekerjaan berdasarkan folder.
+                        Dokumentasi pekerjaan berdasarkan kategori.
                     </p>
-
                 </div>
 
                 <div id="folder-files" class="file-grid"></div>
@@ -592,28 +418,21 @@
             </section>
 
 
-            <!-- =========================
-                 KRITIK DAN SARAN
-            ========================== -->
+            <!-- KRITIK DAN SARAN -->
             <section class="page-section" id="page-kritik">
 
                 <div class="page-introduction">
-
                     <span class="eyebrow">LET'S IMPROVE</span>
-
                     <h1>Kritik dan Saran</h1>
-
                     <p>
                         Ruang untuk menyampaikan pendapat, masukan,
                         dan saran mengenai personal workspace ini.
                     </p>
-
                 </div>
 
 
                 <div class="feedback-layout">
 
-                    <!-- INFORMASI FEEDBACK -->
                     <div class="feedback-information">
 
                         <div class="feedback-icon">
@@ -636,25 +455,20 @@
                     </div>
 
 
-                    <!-- FORM FEEDBACK -->
                     <div class="feedback-form-card">
 
                         <div id="feedback-form-container">
 
                             <div class="form-heading">
-
                                 <h2>Kirim pesan</h2>
-
                                 <p>
                                     Silakan isi formulir berikut.
                                 </p>
-
                             </div>
 
                             <form id="feedback-form">
 
                                 <div class="form-group">
-
                                     <label for="feedback-name">
                                         Nama
                                     </label>
@@ -663,15 +477,12 @@
                                         type="text"
                                         id="feedback-name"
                                         name="name"
-                                        placeholder="Masukkan nama Anda"
+                                        placeholder="Masukkan nama kamu"
                                         required
                                     >
-
                                 </div>
 
-
                                 <div class="form-group">
-
                                     <label for="feedback-email">
                                         Email
                                     </label>
@@ -683,12 +494,9 @@
                                         placeholder="nama@email.com"
                                         required
                                     >
-
                                 </div>
 
-
                                 <div class="form-group">
-
                                     <label for="feedback-type">
                                         Jenis pesan
                                     </label>
@@ -698,7 +506,6 @@
                                         name="jenis_pesan"
                                         required
                                     >
-
                                         <option value="" disabled selected>
                                             Pilih jenis pesan
                                         </option>
@@ -716,12 +523,9 @@
                                         </option>
 
                                     </select>
-
                                 </div>
 
-
                                 <div class="form-group">
-
                                     <label for="feedback-message">
                                         Pesan
                                     </label>
@@ -730,35 +534,24 @@
                                         id="feedback-message"
                                         name="message"
                                         rows="5"
-                                        placeholder="Tuliskan kritik atau saran Anda di sini..."
+                                        placeholder="Tuliskan kritik atau saran kamu di sini..."
                                         required
                                     ></textarea>
-
                                 </div>
-
 
                                 <button
                                     type="submit"
                                     class="submit-button"
                                     id="submit-feedback"
                                 >
-
-                                    <span>
-                                        Kirim kritik dan saran
-                                    </span>
-
+                                    <span>Kirim kritik dan saran</span>
                                     <i class="fa-solid fa-paper-plane"></i>
-
                                 </button>
 
-
                                 <p class="form-note">
-
                                     <i class="fa-solid fa-lock"></i>
-
                                     Pesan akan dikirim langsung melalui
                                     layanan email.
-
                                 </p>
 
                             </form>
@@ -766,18 +559,19 @@
                         </div>
 
 
-                        <!-- PESAN BERHASIL -->
+                        <!-- SUCCESS MESSAGE -->
                         <div class="success-message" id="success-message">
 
                             <div class="success-icon">
                                 <i class="fa-solid fa-check"></i>
                             </div>
 
-                            <h2>Terima kasih atas masukan Anda</h2>
+                            <h2>Terima kasih!</h2>
 
                             <p>
-                                Masukan Anda sangat berarti untuk
-                                pengembangan workspace ini.
+                                Terima kasih sudah memberikan kritik dan saran.
+                                Masukanmu sangat berarti untuk pengembangan
+                                workspace ini.
                             </p>
 
                         </div>
@@ -789,15 +583,10 @@
             </section>
 
 
-            <!-- =========================
-                 FOOTER
-            ========================== -->
+            <!-- FOOTER -->
             <footer class="main-footer">
-
                 <span>FELICIA AYUNADYA WORKSPACE</span>
-
                 <span>Ruang dokumentasi yang lebih tertata.</span>
-
             </footer>
 
         </div>
@@ -807,7 +596,6 @@
 </div>
 
 
-<!-- JAVASCRIPT -->
 <script src="app.js"></script>
 
 </body>
