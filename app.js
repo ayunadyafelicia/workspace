@@ -9,49 +9,42 @@
 ========================================= */
 
 const files = [
-
     {
         name: "H. Dira.xlsx",
         folder: "Laporan Magang",
         type: "excel",
         description: "Dokumen pekerjaan magang"
     },
-
     {
         name: "H. Iwan Ziyad (1).xlsx",
         folder: "Laporan Magang",
         type: "excel",
         description: "Dokumen pekerjaan magang"
     },
-
     {
         name: "ST. 01 (L 8165 UO) Februari 2026.xlsx",
         folder: "Laporan Magang",
         type: "excel",
         description: "Dokumen pekerjaan magang"
     },
-
     {
         name: "TS 33 Maret s.d Agustus 2026.xlsx",
         folder: "Laporan Magang",
         type: "excel",
         description: "Dokumen pekerjaan magang"
     },
-
     {
         name: "TS 43 Agustus 2026.xlsx",
         folder: "Laporan Magang",
         type: "excel",
         description: "Dokumen pekerjaan magang"
     },
-
     {
         name: "TS. 23 (DT 9418 DB) Februari 2026.xlsx",
         folder: "Laporan Magang",
         type: "excel",
         description: "Dokumen pekerjaan magang"
     }
-
 ];
 
 
@@ -68,11 +61,9 @@ let activeFolder = "Semua";
    3. ELEMENTS
 ========================================= */
 
-const navItems = document.querySelectorAll(".nav-item");
-const pageSections = document.querySelectorAll(".page-section");
-const pageTitle = document.getElementById("page-title");
 const globalSearch = document.getElementById("global-search");
 const folderFilter = document.getElementById("folder-filter");
+const pageTitle = document.getElementById("page-title");
 
 
 /* =========================================
@@ -85,20 +76,14 @@ function updateDate() {
 
     if (!dateElement) return;
 
-    const now = new Date();
-
-    const formatted = new Intl.DateTimeFormat("id-ID", {
+    dateElement.textContent = new Intl.DateTimeFormat("id-ID", {
         weekday: "long",
         day: "numeric",
         month: "long",
         year: "numeric"
-    }).format(now);
-
-    dateElement.textContent = formatted.toUpperCase();
+    }).format(new Date()).toUpperCase();
 
 }
-
-updateDate();
 
 
 /* =========================================
@@ -107,25 +92,28 @@ updateDate();
 
 function showPage(pageName) {
 
+    // Ambil elemen terbaru setelah HTML dimuat
+    const pageSections = document.querySelectorAll(".page-section");
+    const navItems = document.querySelectorAll(".nav-item");
+
     pageSections.forEach(section => {
         section.classList.remove("active");
     });
 
-    const selectedPage = document.getElementById(
-        "page-" + pageName
-    );
+    const selectedPage = document.getElementById("page-" + pageName);
 
     if (selectedPage) {
         selectedPage.classList.add("active");
+    } else {
+        console.error("Halaman tidak ditemukan:", "page-" + pageName);
     }
 
     navItems.forEach(item => {
 
-        item.classList.remove("active");
-
-        if (item.dataset.page === pageName) {
-            item.classList.add("active");
-        }
+        item.classList.toggle(
+            "active",
+            item.dataset.page === pageName
+        );
 
     });
 
@@ -152,24 +140,26 @@ function showPage(pageName) {
 
 
 /* =========================================
-   6. NAVIGATION EVENTS
+   6. SAFE HTML
 ========================================= */
 
-document.addEventListener("click", function(event) {
+function escapeHTML(value) {
 
-    const pageButton = event.target.closest("[data-page]");
+    return String(value).replace(/[&<>"']/g, character => {
 
-    if (pageButton) {
-        showPage(pageButton.dataset.page);
-    }
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
 
-    const folderButton = event.target.closest("[data-folder]");
+        return entities[character];
 
-    if (folderButton) {
-        openFolder(folderButton.dataset.folder);
-    }
+    });
 
-});
+}
 
 
 /* =========================================
@@ -204,13 +194,11 @@ function getFileIcon(file) {
 
 
 /* =========================================
-   8. CHECK FAVORITES
+   8. FAVORITES
 ========================================= */
 
 function isFavorite(fileName) {
-
     return favoriteFiles.includes(fileName);
-
 }
 
 
@@ -223,7 +211,6 @@ function createFileCard(file) {
     const favorite = isFavorite(file.name);
 
     return `
-
         <article class="file-card">
 
             <div class="file-card-top">
@@ -253,51 +240,26 @@ function createFileCard(file) {
 
             <div class="file-card-bottom">
 
-                <span>
-                    ${escapeHTML(file.description)}
-                </span>
+                <span>${escapeHTML(file.description)}</span>
 
                 <button
                     class="file-open"
                     data-open="${escapeHTML(file.name)}"
                 >
-                    Buka <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    Buka
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </button>
 
             </div>
 
         </article>
-
     `;
 
 }
 
 
 /* =========================================
-   10. SAFE HTML
-========================================= */
-
-function escapeHTML(value) {
-
-    return String(value).replace(/[&<>"']/g, character => {
-
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        };
-
-        return entities[character];
-
-    });
-
-}
-
-
-/* =========================================
-   11. EMPTY STATE
+   10. EMPTY STATE
 ========================================= */
 
 function showEmptyState(container, message = "Data belum ada") {
@@ -305,7 +267,6 @@ function showEmptyState(container, message = "Data belum ada") {
     if (!container) return;
 
     container.innerHTML = `
-
         <div class="empty-inline">
 
             <i class="fa-regular fa-folder-open"></i>
@@ -317,21 +278,23 @@ function showEmptyState(container, message = "Data belum ada") {
             </p>
 
         </div>
-
     `;
 
 }
 
 
 /* =========================================
-   12. RENDER FILES
+   11. RENDER FILES
 ========================================= */
 
 function renderFiles(containerId, data) {
 
     const container = document.getElementById(containerId);
 
-    if (!container) return;
+    if (!container) {
+        console.warn("Container tidak ditemukan:", containerId);
+        return;
+    }
 
     if (!data || data.length === 0) {
         showEmptyState(container);
@@ -346,7 +309,7 @@ function renderFiles(containerId, data) {
 
 
 /* =========================================
-   13. RENDER ALL PAGES
+   12. RENDER ALL
 ========================================= */
 
 function renderAll() {
@@ -355,27 +318,23 @@ function renderAll() {
 
     renderFiles("archive-files", files);
 
-    renderFiles(
-        "recent-files",
-        recentFiles.map(name =>
-            files.find(file => file.name === name)
-        ).filter(Boolean)
-    );
+    const recent = recentFiles
+        .map(name => files.find(file => file.name === name))
+        .filter(Boolean);
 
-    renderFiles(
-        "favorite-files",
-        favoriteFiles.map(name =>
-            files.find(file => file.name === name)
-        ).filter(Boolean)
-    );
+    renderFiles("recent-files", recent);
+
+    const favorites = favoriteFiles
+        .map(name => files.find(file => file.name === name))
+        .filter(Boolean);
+
+    renderFiles("favorite-files", favorites);
 
 }
 
-renderAll();
-
 
 /* =========================================
-   14. OPEN FILE
+   13. OPEN FILE
 ========================================= */
 
 function openFile(fileName) {
@@ -384,36 +343,96 @@ function openFile(fileName) {
 
     if (!file) return;
 
-    if (!recentFiles.includes(fileName)) {
-
-        recentFiles.unshift(fileName);
-
-    } else {
-
-        recentFiles = recentFiles.filter(name => name !== fileName);
-
-        recentFiles.unshift(fileName);
-
-    }
-
-    recentFiles = recentFiles.slice(0, 10);
+    recentFiles = [
+        fileName,
+        ...recentFiles.filter(name => name !== fileName)
+    ].slice(0, 10);
 
     renderAll();
 
-    const fileURL = encodeURI("./" + file.name);
-
-    window.open(fileURL, "_blank", "noopener,noreferrer");
+    window.open(
+        "./" + encodeURIComponent(file.name),
+        "_blank",
+        "noopener,noreferrer"
+    );
 
 }
 
 
 /* =========================================
-   15. FILE CLICK
+   14. OPEN FOLDER
+========================================= */
+
+function openFolder(folderName) {
+
+    activeFolder = folderName;
+
+    const folderTitle = document.getElementById("folder-page-title");
+
+    if (folderTitle) {
+        folderTitle.textContent = folderName;
+    }
+
+    const folderFiles = files.filter(file => {
+        return file.folder === folderName;
+    });
+
+    renderFiles("folder-files", folderFiles);
+
+    document.querySelectorAll(".folder-link").forEach(button => {
+
+        button.classList.toggle(
+            "selected",
+            button.dataset.folder === folderName
+        );
+
+    });
+
+    showPage("folder");
+
+}
+
+
+/* =========================================
+   15. NAVIGATION EVENTS
 ========================================= */
 
 document.addEventListener("click", function(event) {
 
-    const openButton = event.target.closest("[data-open]");
+    const target = event.target;
+
+    if (!(target instanceof Element)) return;
+
+    const pageButton = target.closest("[data-page]");
+
+    if (pageButton) {
+
+        showPage(pageButton.dataset.page);
+
+    }
+
+    const folderButton = target.closest("[data-folder]");
+
+    if (folderButton) {
+
+        openFolder(folderButton.dataset.folder);
+
+    }
+
+});
+
+
+/* =========================================
+   16. FILE CLICK
+========================================= */
+
+document.addEventListener("click", function(event) {
+
+    const target = event.target;
+
+    if (!(target instanceof Element)) return;
+
+    const openButton = target.closest("[data-open]");
 
     if (openButton) {
         openFile(openButton.dataset.open);
@@ -423,18 +442,22 @@ document.addEventListener("click", function(event) {
 
 
 /* =========================================
-   16. FAVORITE SYSTEM
+   17. FAVORITE SYSTEM
 ========================================= */
 
 document.addEventListener("click", function(event) {
 
-    const favoriteButton = event.target.closest("[data-favorite]");
+    const target = event.target;
+
+    if (!(target instanceof Element)) return;
+
+    const favoriteButton = target.closest("[data-favorite]");
 
     if (!favoriteButton) return;
 
     const fileName = favoriteButton.dataset.favorite;
 
-    if (favoriteFiles.includes(fileName)) {
+    if (isFavorite(fileName)) {
 
         favoriteFiles = favoriteFiles.filter(
             name => name !== fileName
@@ -452,42 +475,6 @@ document.addEventListener("click", function(event) {
 
 
 /* =========================================
-   17. FOLDER NAVIGATION
-========================================= */
-
-function openFolder(folderName) {
-
-    activeFolder = folderName;
-
-    const folderTitle = document.getElementById(
-        "folder-page-title"
-    );
-
-    if (folderTitle) {
-        folderTitle.textContent = folderName;
-    }
-
-    const folderFiles = files.filter(file => {
-        return file.folder === folderName;
-    });
-
-    renderFiles("folder-files", folderFiles);
-
-    showPage("folder");
-
-    document.querySelectorAll(".folder-link").forEach(button => {
-
-        button.classList.toggle(
-            "selected",
-            button.dataset.folder === folderName
-        );
-
-    });
-
-}
-
-
-/* =========================================
    18. FOLDER FILTER
 ========================================= */
 
@@ -497,15 +484,9 @@ if (folderFilter) {
 
         const selected = this.value;
 
-        let filteredFiles = files;
-
-        if (selected !== "Semua") {
-
-            filteredFiles = files.filter(file => {
-                return file.folder === selected;
-            });
-
-        }
+        const filteredFiles = selected === "Semua"
+            ? files
+            : files.filter(file => file.folder === selected);
 
         renderFiles("archive-files", filteredFiles);
 
@@ -522,15 +503,12 @@ if (globalSearch) {
 
     globalSearch.addEventListener("input", function() {
 
-        const keyword = this.value
-            .toLowerCase()
-            .trim();
+        const keyword = this.value.toLowerCase().trim();
 
-        if (keyword === "") {
+        if (!keyword) {
 
             showPage("beranda");
-
-            renderFiles("archive-files", files);
+            renderAll();
 
             return;
 
@@ -554,16 +532,12 @@ if (globalSearch) {
 
         renderFiles("archive-files", results);
 
-        const description = document.getElementById(
-            "archive-description"
-        );
+        const description = document.getElementById("archive-description");
 
         if (description) {
-
             description.textContent = results.length
                 ? "Hasil pencarian ditemukan"
                 : "Data belum ada";
-
         }
 
     });
@@ -572,7 +546,7 @@ if (globalSearch) {
 
 
 /* =========================================
-   20. KEYBOARD SEARCH SHORTCUT
+   20. KEYBOARD SHORTCUT
 ========================================= */
 
 document.addEventListener("keydown", function(event) {
@@ -584,20 +558,24 @@ document.addEventListener("keydown", function(event) {
 
         event.preventDefault();
 
-        if (globalSearch) {
-            globalSearch.focus();
+        const search = document.getElementById("global-search");
+
+        if (search) {
+            search.focus();
         }
 
     }
 
-    if (event.key === "Escape" && globalSearch) {
+    if (event.key === "Escape") {
 
-        globalSearch.value = "";
+        const search = document.getElementById("global-search");
 
-        globalSearch.blur();
+        if (search) {
+            search.value = "";
+            search.blur();
+        }
 
         showPage("beranda");
-
         renderAll();
 
     }
@@ -609,22 +587,19 @@ document.addEventListener("keydown", function(event) {
    21. FEEDBACK FORM
 ========================================= */
 
-const feedbackForm = document.getElementById("feedback-form");
+function initializeFeedbackForm() {
 
-const successMessage = document.getElementById("success-message");
+    const feedbackForm = document.getElementById("feedback-form");
 
-const feedbackFormContainer = document.getElementById(
-    "feedback-form-container"
-);
+    const successMessage = document.getElementById("success-message");
 
-const submitFeedback = document.getElementById("submit-feedback");
+    const feedbackFormContainer = document.getElementById(
+        "feedback-form-container"
+    );
 
-const FEEDBACK_ENDPOINT =
-    "https://formsubmit.co/ajax/ayunadyafelicia@gmail.com";
+    const submitFeedback = document.getElementById("submit-feedback");
 
-let feedbackTimer = null;
-
-if (feedbackForm && submitFeedback) {
+    if (!feedbackForm || !submitFeedback) return;
 
     feedbackForm.addEventListener("submit", async function(event) {
 
@@ -645,52 +620,40 @@ if (feedbackForm && submitFeedback) {
 
             const formData = new FormData(feedbackForm);
 
-            formData.append(
+            formData.set(
                 "_subject",
                 "Kritik dan Saran - Felicia Ayunadya Workspace"
             );
 
-            formData.append("_template", "table");
+            formData.set("_template", "table");
 
-            const response = await fetch(FEEDBACK_ENDPOINT, {
+            const response = await fetch(
+                "https://formsubmit.co/ajax/ayunadyafelicia@gmail.com",
+                {
+                    method: "POST",
+                    headers: {
+                        "Accept": "application/json"
+                    },
+                    body: formData
+                }
+            );
 
-                method: "POST",
+            const result = await response.json();
 
-                headers: {
-                    "Accept": "application/json"
-                },
+            console.log("FormSubmit:", result);
 
-                body: formData
-
-            });
-
-            let result;
-
-            try {
-
-                result = await response.json();
-
-            } catch (parseError) {
+            if (
+                !response.ok ||
+                String(result.success).toLowerCase() !== "true"
+            ) {
 
                 throw new Error(
-                    "Server tidak mengirim respons yang dapat dibaca."
+                    result.message || "Pengiriman pesan gagal."
                 );
 
             }
 
-            console.log("FormSubmit response:", result);
-
-            const success =
-                String(result.success).toLowerCase() === "true";
-
-            if (!response.ok || !success) {
-
-                throw new Error(
-                    result.message ||
-                    `Pengiriman gagal (HTTP ${response.status}). Periksa aktivasi email FormSubmit.`
-                );
-
-            }
+            feedbackForm.reset();
 
             if (feedbackFormContainer) {
                 feedbackFormContainer.style.display = "none";
@@ -700,22 +663,17 @@ if (feedbackForm && submitFeedback) {
                 successMessage.classList.add("show");
             }
 
-            clearTimeout(feedbackTimer);
-
-            feedbackTimer = setTimeout(function() {
-
-                feedbackForm.reset();
+            setTimeout(() => {
 
                 if (successMessage) {
                     successMessage.classList.remove("show");
                 }
 
                 if (feedbackFormContainer) {
-                    feedbackFormContainer.style.display = "block";
+                    feedbackFormContainer.style.display = "";
                 }
 
                 submitFeedback.disabled = false;
-
                 submitFeedback.innerHTML = originalButton;
 
             }, 5000);
@@ -725,13 +683,10 @@ if (feedbackForm && submitFeedback) {
             console.error("Feedback error:", error);
 
             alert(
-                "Pesan belum berhasil dikirim. " +
-                (error.message ||
-                    "Silakan periksa koneksi dan aktivasi email FormSubmit.")
+                "Pesan belum berhasil dikirim: " + error.message
             );
 
             submitFeedback.disabled = false;
-
             submitFeedback.innerHTML = originalButton;
 
         }
@@ -745,10 +700,33 @@ if (feedbackForm && submitFeedback) {
    22. INITIALIZATION
 ========================================= */
 
-document.addEventListener("DOMContentLoaded", function() {
+function initializeWorkspace() {
+
+    console.log("Felicia Ayunadya Workspace initialized.");
+
+    updateDate();
 
     renderAll();
 
+    initializeFeedbackForm();
+
+    // Pastikan halaman beranda tampil
     showPage("beranda");
 
-});
+}
+
+
+// Menjamin script berjalan setelah HTML siap
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeWorkspace,
+        { once: true }
+    );
+
+} else {
+
+    initializeWorkspace();
+
+}
