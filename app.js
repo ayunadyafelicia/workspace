@@ -1,723 +1,777 @@
 
-/* ==========================================
-   FELICIA AYUNADYA - WORKSPACE
-   ========================================== */
+/* =========================================
+   FELICIA AYUNADYA WORKSPACE
+   MAIN JAVASCRIPT
+========================================= */
 
-/*
-  DAFTAR PEKERJAAN
 
-  Masukkan dokumentasi pekerjaan yang sudah
-  kamu tambahkan sendiri ke repository GitHub.
+/* =========================================
+   1. DATA PEKERJAAN
+========================================= */
 
-  Contoh format:
+const files = [
 
-  {
-      id: 1,
-      name: "Peta Administrasi",
-      category: "Data dan Analisis",
-      description: "Pembuatan peta administrasi.",
-      date: "30 Desember 2026",
-      type: "pdf",
-      path: "files/peta-administrasi.pdf"
-  }
+    {
+        name: "H. Dira.xlsx",
+        folder: "Laporan Magang",
+        type: "excel",
+        description: "Dokumen pekerjaan magang"
+    },
 
-  Tidak ada fitur upload atau tambah file di website.
-*/
+    {
+        name: "H. Iwan Ziyad (1).xlsx",
+        folder: "Laporan Magang",
+        type: "excel",
+        description: "Dokumen pekerjaan magang"
+    },
 
-const jobs = [
-    // Masukkan daftar pekerjaan di sini.
+    {
+        name: "ST. 01 (L 8165 UO) Februari 2026.xlsx",
+        folder: "Laporan Magang",
+        type: "excel",
+        description: "Dokumen pekerjaan magang"
+    },
+
+    {
+        name: "TS 33 Maret s.d Agustus 2026.xlsx",
+        folder: "Laporan Magang",
+        type: "excel",
+        description: "Dokumen pekerjaan magang"
+    },
+
+    {
+        name: "TS 43 Agustus 2026.xlsx",
+        folder: "Laporan Magang",
+        type: "excel",
+        description: "Dokumen pekerjaan magang"
+    },
+
+    {
+        name: "TS. 23 (DT 9418 DB) Februari 2026.xlsx",
+        folder: "Laporan Magang",
+        type: "excel",
+        description: "Dokumen pekerjaan magang"
+    }
+
 ];
 
 
-/* ==========================================
-   DATA TO-DO LIST
-   ========================================== */
+/* =========================================
+   2. STATE
+========================================= */
 
-const todos = [
-    // Contoh format:
-    // {
-    //     id: 1,
-    //     title: "Menyusun laporan kegiatan magang",
-    //     description: "Menyelesaikan dokumentasi laporan.",
-    //     completed: false
-    // }
-];
+let recentFiles = [];
+let favoriteFiles = [];
+let activeFolder = "Semua";
 
 
-/* ==========================================
-   LOCAL STORAGE
-   ========================================== */
+/* =========================================
+   3. ELEMENTS
+========================================= */
 
-function getStorage(key, fallback) {
-    try {
-        const data = localStorage.getItem(key);
-        return data ? JSON.parse(data) : fallback;
-    } catch (error) {
-        return fallback;
-    }
-}
+const navItems = document.querySelectorAll(".nav-item");
 
-function saveStorage(key, value) {
-    localStorage.setItem(key, JSON.stringify(value));
-}
+const pageSections = document.querySelectorAll(".page-section");
 
-let starredJobs = getStorage("felicia_starred", []);
-let recentJobs = getStorage("felicia_recent", []);
-let completedTodos = getStorage("felicia_completed", []);
+const pageTitle = document.getElementById("page-title");
+
+const globalSearch = document.getElementById("global-search");
+
+const folderFilter = document.getElementById("folder-filter");
 
 
-/* ==========================================
-   NAVIGATION
-   ========================================== */
-
-const pageTitles = {
-    beranda: "Beranda",
-    arsip: "Pekerjaan",
-    todo: "To-do List",
-    terakhir: "Terakhir Dibuka",
-    berbintang: "Berbintang",
-    kritik: "Kritik dan Saran"
-};
-
-function openPage(pageId) {
-
-    const target = document.getElementById(pageId);
-
-    if (!target) return;
-
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
-    });
-
-    target.classList.add("active");
-
-    document.querySelectorAll(".nav-link").forEach(link => {
-        link.classList.remove("active");
-    });
-
-    const activeLink = document.querySelector(
-        `.nav-link[data-page="${pageId}"]`
-    );
-
-    if (activeLink) {
-        activeLink.classList.add("active");
-    }
-
-    const title = document.getElementById("pageTitle");
-
-    title.textContent = pageTitles[pageId] || "Workspace";
-
-    window.location.hash = pageId;
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-    if (pageId === "arsip") renderJobs();
-    if (pageId === "berbintang") renderStarred();
-    if (pageId === "terakhir") renderRecent();
-    if (pageId === "todo") renderTodos();
-
-}
-
-document.querySelectorAll("[data-page]").forEach(link => {
-
-    link.addEventListener("click", event => {
-
-        event.preventDefault();
-
-        const page = link.dataset.page;
-
-        openPage(page);
-
-    });
-
-});
-
-
-/* ==========================================
-   SIDEBAR FOLDER
-   ========================================== */
-
-document.querySelectorAll(".folder-link").forEach(link => {
-
-    link.addEventListener("click", event => {
-
-        event.preventDefault();
-
-        const category = link.dataset.category;
-
-        document.getElementById("categoryFilter").value = category;
-
-        openPage("arsip");
-
-        renderJobs();
-
-    });
-
-});
-
-
-/* ==========================================
-   CURRENT DATE
-   ========================================== */
+/* =========================================
+   4. DATE
+========================================= */
 
 function updateDate() {
 
-    const date = new Date();
+    const dateElement = document.getElementById("current-date");
 
-    const formatted = date.toLocaleDateString("id-ID", {
+    if (!dateElement) return;
+
+    const now = new Date();
+
+    const formatted = new Intl.DateTimeFormat("id-ID", {
         weekday: "long",
         day: "numeric",
         month: "long",
         year: "numeric"
-    });
+    }).format(now);
 
-    document.getElementById("currentDate").textContent =
-        formatted.toUpperCase();
+    dateElement.textContent = formatted.toUpperCase();
 
 }
 
 updateDate();
 
 
-/* ==========================================
-   FILE ICON
-   ========================================== */
+/* =========================================
+   5. PAGE NAVIGATION
+========================================= */
 
-function getFileIcon(type) {
+function showPage(pageName) {
 
-    const icons = {
-        pdf: "file-text",
-        doc: "file-text",
-        docx: "file-text",
-        xls: "file-spreadsheet",
-        xlsx: "file-spreadsheet",
-        csv: "file-spreadsheet",
-        jpg: "image",
-        jpeg: "image",
-        png: "image",
-        ppt: "presentation",
-        pptx: "presentation",
-        zip: "file-archive",
-        default: "file"
+    pageSections.forEach(section => {
+        section.classList.remove("active");
+    });
+
+    const selectedPage = document.getElementById(
+        "page-" + pageName
+    );
+
+    if (selectedPage) {
+        selectedPage.classList.add("active");
+    }
+
+    navItems.forEach(item => {
+
+        item.classList.remove("active");
+
+        if (item.dataset.page === pageName) {
+            item.classList.add("active");
+        }
+
+    });
+
+    const titles = {
+        beranda: "Beranda",
+        pekerjaan: "Pekerjaan",
+        todo: "To-do list",
+        terakhir: "Terakhir dibuka",
+        berbintang: "Berbintang",
+        kritik: "Kritik dan Saran",
+        folder: "Folder pekerjaan"
     };
 
-    return icons[type?.toLowerCase()] || icons.default;
+    if (pageTitle) {
+        pageTitle.textContent = titles[pageName] || "Workspace";
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 
 }
 
 
-/* ==========================================
-   FILE CARD
-   ========================================== */
+/* =========================================
+   6. NAVIGATION EVENTS
+========================================= */
 
-function createFileCard(job) {
+document.addEventListener("click", function(event) {
 
-    const isStarred = starredJobs.includes(job.id);
+    const pageButton = event.target.closest("[data-page]");
 
-    const card = document.createElement("div");
+    if (pageButton) {
 
-    card.className = "file-card";
+        const page = pageButton.dataset.page;
 
-    card.innerHTML = `
-        <div class="file-card-top">
+        showPage(page);
 
-            <div class="file-type-icon">
-                <i data-lucide="${getFileIcon(job.type)}"></i>
+    }
+
+    const folderButton = event.target.closest("[data-folder]");
+
+    if (folderButton) {
+
+        const folder = folderButton.dataset.folder;
+
+        openFolder(folder);
+
+    }
+
+});
+
+
+/* =========================================
+   7. FILE ICON
+========================================= */
+
+function getFileIcon(file) {
+
+    if (file.type === "excel") {
+        return `
+            <div class="file-icon excel">
+                <i class="fa-solid fa-file-excel"></i>
             </div>
+        `;
+    }
 
-            <button
-                class="star-button ${isStarred ? "selected" : ""}"
-                data-star="${job.id}"
-                title="Tandai pekerjaan"
-                aria-label="Tandai pekerjaan"
-            >
-                <i data-lucide="star"></i>
-            </button>
+    if (file.type === "pdf") {
+        return `
+            <div class="file-icon pdf">
+                <i class="fa-solid fa-file-pdf"></i>
+            </div>
+        `;
+    }
 
-        </div>
-
-        <h3>${escapeHTML(job.name)}</h3>
-
-        <p>
-            ${escapeHTML(job.description || "Dokumentasi pekerjaan magang")}
-        </p>
-
-        <div class="file-card-bottom">
-
-            <span>${escapeHTML(job.date || "")}</span>
-
-            <button
-                class="open-file"
-                data-open="${job.id}"
-            >
-                Buka pekerjaan →
-            </button>
-
+    return `
+        <div class="file-icon">
+            <i class="fa-solid fa-file"></i>
         </div>
     `;
 
-    return card;
+}
+
+
+/* =========================================
+   8. CHECK FAVORITES
+========================================= */
+
+function isFavorite(fileName) {
+
+    return favoriteFiles.includes(fileName);
 
 }
 
 
-/* ==========================================
-   BASIC HTML ESCAPE
-   ========================================== */
+/* =========================================
+   9. FILE CARD
+========================================= */
+
+function createFileCard(file) {
+
+    const favorite = isFavorite(file.name);
+
+    return `
+
+        <article class="file-card">
+
+            <div class="file-card-top">
+
+                ${getFileIcon(file)}
+
+                <div class="file-actions">
+
+                    <button
+                        class="favorite-button ${favorite ? "starred" : ""}"
+                        data-favorite="${escapeHTML(file.name)}"
+                        title="Tandai berbintang"
+                        aria-label="Tandai berbintang"
+                    >
+                        <i class="${favorite ? "fa-solid" : "fa-regular"} fa-star"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+            <h3>${escapeHTML(file.name)}</h3>
+
+            <p class="file-folder">
+                ${escapeHTML(file.folder)}
+            </p>
+
+            <div class="file-card-bottom">
+
+                <span>
+                    ${escapeHTML(file.description)}
+                </span>
+
+                <button
+                    class="file-open"
+                    data-open="${escapeHTML(file.name)}"
+                >
+                    Buka <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </button>
+
+            </div>
+
+        </article>
+
+    `;
+
+}
+
+
+/* =========================================
+   10. SAFE HTML
+========================================= */
 
 function escapeHTML(value) {
 
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[char]);
+    return String(value).replace(/[&<>"']/g, character => {
+
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return entities[character];
+
+    });
 
 }
 
 
-/* ==========================================
-   RENDER JOBS
-   ========================================== */
+/* =========================================
+   11. EMPTY STATE
+========================================= */
 
-function renderJobs() {
+function showEmptyState(container, message = "Data belum ada") {
 
-    const grid = document.getElementById("fileGrid");
+    if (!container) return;
 
-    const empty = document.getElementById("archiveEmpty");
+    container.innerHTML = `
 
-    const filter = document.getElementById("categoryFilter").value;
+        <div class="empty-inline">
 
-    const search = document.getElementById("globalSearch")
-        .value.trim().toLowerCase();
+            <i class="fa-regular fa-folder-open"></i>
 
-    grid.innerHTML = "";
+            <strong>${escapeHTML(message)}</strong>
 
-    const filtered = jobs.filter(job => {
+            <p style="margin-top:8px">
+                Belum terdapat pekerjaan yang ditampilkan.
+            </p>
 
-        const matchCategory =
-            filter === "Semua folder" || job.category === filter;
+        </div>
 
-        const matchSearch =
-            !search ||
-            job.name.toLowerCase().includes(search) ||
-            job.category.toLowerCase().includes(search) ||
-            (job.description || "").toLowerCase().includes(search);
-
-        return matchCategory && matchSearch;
-
-    });
-
-    filtered.forEach(job => {
-        grid.appendChild(createFileCard(job));
-    });
-
-    empty.classList.toggle("show", filtered.length === 0);
-
-    document.getElementById("archiveCount").textContent =
-        `${filtered.length} pekerjaan`;
-
-    updateIcons();
+    `;
 
 }
 
-document.getElementById("categoryFilter")
-    .addEventListener("change", renderJobs);
 
+/* =========================================
+   12. RENDER FILES
+========================================= */
 
-/* ==========================================
-   OPEN FILE
-   ========================================== */
+function renderFiles(containerId, data) {
 
-function openJob(id) {
+    const container = document.getElementById(containerId);
 
-    const job = jobs.find(item => item.id === id);
+    if (!container) return;
 
-    if (!job) return;
+    if (!data || data.length === 0) {
 
-    if (!job.path) {
-        alert("Lokasi file belum diatur.");
+        showEmptyState(container);
+
         return;
+
     }
 
-    recentJobs = [
-        id,
-        ...recentJobs.filter(item => item !== id)
-    ].slice(0, 10);
-
-    saveStorage("felicia_recent", recentJobs);
-
-    window.open(job.path, "_blank", "noopener,noreferrer");
-
-    updateDashboard();
+    container.innerHTML = data.map(file => {
+        return createFileCard(file);
+    }).join("");
 
 }
 
 
-/* ==========================================
-   STARRED JOBS
-   ========================================== */
+/* =========================================
+   13. RENDER ALL PAGES
+========================================= */
 
-function toggleStar(id) {
+function renderAll() {
 
-    if (starredJobs.includes(id)) {
+    renderFiles("home-files", files);
 
-        starredJobs = starredJobs.filter(item => item !== id);
+    renderFiles("archive-files", files);
+
+    renderFiles(
+        "recent-files",
+        recentFiles.map(name => files.find(file => file.name === name)).filter(Boolean)
+    );
+
+    renderFiles(
+        "favorite-files",
+        favoriteFiles.map(name => files.find(file => file.name === name)).filter(Boolean)
+    );
+
+}
+
+renderAll();
+
+
+/* =========================================
+   14. OPEN FILE
+========================================= */
+
+function openFile(fileName) {
+
+    const file = files.find(item => item.name === fileName);
+
+    if (!file) return;
+
+    if (!recentFiles.includes(fileName)) {
+
+        recentFiles.unshift(fileName);
 
     } else {
 
-        starredJobs.push(id);
+        recentFiles = recentFiles.filter(name => name !== fileName);
+
+        recentFiles.unshift(fileName);
 
     }
 
-    saveStorage("felicia_starred", starredJobs);
+    recentFiles = recentFiles.slice(0, 10);
 
-    renderJobs();
-    renderStarred();
-    updateDashboard();
+    renderAll();
+
+    /*
+       File berada di direktori utama repository GitHub.
+       URL relatif akan mengikuti lokasi halaman GitHub Pages.
+    */
+
+    const fileURL = encodeURI("./" + file.name);
+
+    window.open(fileURL, "_blank", "noopener,noreferrer");
 
 }
 
 
-function renderStarred() {
-
-    const grid = document.getElementById("starGrid");
-
-    const empty = document.getElementById("starEmpty");
-
-    grid.innerHTML = "";
-
-    const starred = jobs.filter(job =>
-        starredJobs.includes(job.id)
-    );
-
-    starred.forEach(job => {
-        grid.appendChild(createFileCard(job));
-    });
-
-    empty.classList.toggle("show", starred.length === 0);
-
-    updateIcons();
-
-}
-
-
-/* ==========================================
-   RECENT JOBS
-   ========================================== */
-
-function renderRecent() {
-
-    const grid = document.getElementById("recentGrid");
-
-    const empty = document.getElementById("recentEmpty");
-
-    grid.innerHTML = "";
-
-    const recent = recentJobs
-        .map(id => jobs.find(job => job.id === id))
-        .filter(Boolean);
-
-    recent.forEach(job => {
-        grid.appendChild(createFileCard(job));
-    });
-
-    empty.classList.toggle("show", recent.length === 0);
-
-    updateIcons();
-
-}
-
-
-/* ==========================================
-   TODO LIST
-   ========================================== */
-
-function renderTodos() {
-
-    const list = document.getElementById("todoList");
-
-    const empty = document.getElementById("todoEmpty");
-
-    list.innerHTML = "";
-
-    let done = 0;
-
-    todos.forEach(todo => {
-
-        const completed = completedTodos.includes(todo.id);
-
-        if (completed) done++;
-
-        const item = document.createElement("div");
-
-        item.className = `todo-item ${completed ? "completed" : ""}`;
-
-        item.innerHTML = `
-            <input
-                type="checkbox"
-                data-todo="${todo.id}"
-                ${completed ? "checked" : ""}
-                aria-label="Tandai agenda selesai"
-            >
-
-            <div class="todo-item-content">
-                <strong>${escapeHTML(todo.title)}</strong>
-                <small>${escapeHTML(todo.description || "")}</small>
-            </div>
-
-            <span class="todo-status">
-                ${completed ? "Selesai" : "Belum selesai"}
-            </span>
-        `;
-
-        list.appendChild(item);
-
-    });
-
-    empty.classList.toggle("show", todos.length === 0);
-
-    document.getElementById("todoTotal").textContent = todos.length;
-
-    document.getElementById("todoDone").textContent = done;
-
-    document.getElementById("todoRemaining").textContent =
-        todos.length - done;
-
-    document.getElementById("completedTasks").textContent = done;
-
-    document.getElementById("todoCount").textContent =
-        todos.length - done;
-
-}
-
-
-/* ==========================================
-   DASHBOARD STATISTICS
-   ========================================== */
-
-function updateDashboard() {
-
-    document.getElementById("totalJobs").textContent = jobs.length;
-
-    document.getElementById("jobCount").textContent = jobs.length;
-
-    const categories = {
-        "Administrasi": "countAdministrasi",
-        "Laporan Magang": "countLaporan",
-        "Data dan Analisis": "countAnalisis"
-    };
-
-    Object.entries(categories).forEach(([category, elementId]) => {
-
-        const count = jobs.filter(job =>
-            job.category === category
-        ).length;
-
-        document.getElementById(elementId).textContent = count;
-
-    });
-
-    renderTodos();
-
-}
-
-
-/* ==========================================
-   GLOBAL SEARCH
-   ========================================== */
-
-const searchInput = document.getElementById("globalSearch");
-
-searchInput.addEventListener("input", () => {
-
-    const currentPage = document.querySelector(".page.active");
-
-    if (!currentPage) return;
-
-    if (currentPage.id !== "arsip") {
-        openPage("arsip");
-    }
-
-    renderJobs();
-
-});
-
-document.addEventListener("keydown", event => {
-
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-
-        event.preventDefault();
-
-        searchInput.focus();
-
-    }
-
-    if (event.key === "Escape") {
-
-        searchInput.value = "";
-
-        renderJobs();
-
-        searchInput.blur();
-
-    }
-
-});
-
-
-/* ==========================================
-   CLICK EVENTS
-   ========================================== */
-
-document.addEventListener("click", event => {
-
-    const starButton = event.target.closest("[data-star]");
-
-    if (starButton) {
-
-        const id = Number(starButton.dataset.star);
-
-        toggleStar(id);
-
-        return;
-
-    }
+/* =========================================
+   15. FILE CLICK
+========================================= */
+
+document.addEventListener("click", function(event) {
 
     const openButton = event.target.closest("[data-open]");
 
     if (openButton) {
 
-        const id = Number(openButton.dataset.open);
+        const fileName = openButton.dataset.open;
 
-        openJob(id);
-
-        return;
+        openFile(fileName);
 
     }
 
 });
 
 
-/* ==========================================
-   TODO CHECKBOX EVENTS
-   ========================================== */
+/* =========================================
+   16. FAVORITE SYSTEM
+========================================= */
 
-document.addEventListener("change", event => {
+document.addEventListener("click", function(event) {
 
-    const checkbox = event.target.closest("[data-todo]");
+    const favoriteButton = event.target.closest("[data-favorite]");
 
-    if (!checkbox) return;
+    if (!favoriteButton) return;
 
-    const id = Number(checkbox.dataset.todo);
+    const fileName = favoriteButton.dataset.favorite;
 
-    if (checkbox.checked) {
+    if (favoriteFiles.includes(fileName)) {
 
-        if (!completedTodos.includes(id)) {
-            completedTodos.push(id);
-        }
+        favoriteFiles = favoriteFiles.filter(
+            name => name !== fileName
+        );
 
     } else {
 
-        completedTodos = completedTodos.filter(item => item !== id);
+        favoriteFiles.push(fileName);
 
     }
 
-    saveStorage("felicia_completed", completedTodos);
-
-    renderTodos();
-
-    updateDashboard();
+    renderAll();
 
 });
 
 
-/* ==========================================
-   FEEDBACK FORM
-   ========================================== */
+/* =========================================
+   17. FOLDER NAVIGATION
+========================================= */
 
-document.getElementById("feedbackForm")
-    .addEventListener("submit", event => {
+function openFolder(folderName) {
 
-        event.preventDefault();
+    activeFolder = folderName;
 
-        const name = document.getElementById("feedbackName").value.trim();
+    const folderTitle = document.getElementById(
+        "folder-page-title"
+    );
 
-        const type = document.getElementById("feedbackType").value;
+    if (folderTitle) {
+        folderTitle.textContent = folderName;
+    }
 
-        const message = document.getElementById("feedbackMessage").value.trim();
+    const folderFiles = files.filter(file => {
+        return file.folder === folderName;
+    });
 
-        if (!name || !type || !message) return;
+    renderFiles("folder-files", folderFiles);
 
-        /*
-          Formulir ini menyimpan masukan pada browser pengunjung.
-          Untuk menerima masukan dari perangkat lain,
-          diperlukan layanan backend atau database.
-        */
+    showPage("folder");
 
-        const feedback = {
-            name,
-            type,
-            message,
-            date: new Date().toISOString()
-        };
+    document.querySelectorAll(".folder-link").forEach(button => {
 
-        const previous = getStorage("felicia_feedback", []);
-
-        previous.push(feedback);
-
-        saveStorage("felicia_feedback", previous);
-
-        document.getElementById("feedbackNotice").textContent =
-            "Terima kasih! Masukan berhasil disimpan pada browser ini.";
-
-        event.target.reset();
+        button.classList.toggle(
+            "selected",
+            button.dataset.folder === folderName
+        );
 
     });
 
+}
 
-/* ==========================================
-   ICON RENDERING
-   ========================================== */
 
-function updateIcons() {
+/* =========================================
+   18. FOLDER FILTER
+========================================= */
 
-    if (window.lucide) {
-        lucide.createIcons();
-    }
+if (folderFilter) {
+
+    folderFilter.addEventListener("change", function() {
+
+        const selected = this.value;
+
+        let filteredFiles = files;
+
+        if (selected !== "Semua") {
+
+            filteredFiles = files.filter(file => {
+                return file.folder === selected;
+            });
+
+        }
+
+        renderFiles("archive-files", filteredFiles);
+
+    });
 
 }
 
 
-/* ==========================================
-   INITIALIZATION
-   ========================================== */
+/* =========================================
+   19. GLOBAL SEARCH
+========================================= */
 
-function initializeWorkspace() {
+if (globalSearch) {
 
-    updateDashboard();
+    globalSearch.addEventListener("input", function() {
 
-    renderJobs();
+        const keyword = this.value
+            .toLowerCase()
+            .trim();
 
-    renderStarred();
+        if (keyword === "") {
 
-    renderRecent();
+            showPage("beranda");
 
-    const initialPage = window.location.hash.replace("#", "");
+            renderFiles("archive-files", files);
 
-    if (pageTitles[initialPage]) {
-        openPage(initialPage);
-    } else {
-        openPage("beranda");
-    }
+            return;
 
-    updateIcons();
+        }
+
+        const results = files.filter(file => {
+
+            return (
+                file.name.toLowerCase().includes(keyword) ||
+                file.folder.toLowerCase().includes(keyword) ||
+                file.description.toLowerCase().includes(keyword)
+            );
+
+        });
+
+        showPage("pekerjaan");
+
+        if (pageTitle) {
+            pageTitle.textContent = "Hasil pencarian";
+        }
+
+        renderFiles("archive-files", results);
+
+        const description = document.getElementById(
+            "archive-description"
+        );
+
+        if (description) {
+
+            description.textContent = results.length
+                ? "Hasil pencarian ditemukan"
+                : "Data belum ada";
+
+        }
+
+    });
 
 }
 
-initializeWorkspace();
+
+/* =========================================
+   20. KEYBOARD SEARCH SHORTCUT
+========================================= */
+
+document.addEventListener("keydown", function(event) {
+
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+
+        event.preventDefault();
+
+        globalSearch.focus();
+
+    }
+
+    if (event.key === "Escape" && globalSearch) {
+
+        globalSearch.value = "";
+
+        globalSearch.blur();
+
+        showPage("beranda");
+
+        renderAll();
+
+    }
+
+});
+
+
+/* =========================================
+   21. FEEDBACK FORM
+========================================= */
+
+const feedbackForm = document.getElementById(
+    "feedback-form"
+);
+
+const successMessage = document.getElementById(
+    "success-message"
+);
+
+const feedbackFormContainer = document.getElementById(
+    "feedback-form-container"
+);
+
+const submitFeedback = document.getElementById(
+    "submit-feedback"
+);
+
+
+/*
+   FormSubmit AJAX endpoint.
+   Email penerima: ayunadyafelicia@gmail.com
+*/
+
+const FEEDBACK_ENDPOINT =
+    "https://formsubmit.co/ajax/ayunadyafelicia@gmail.com";
+
+
+let feedbackTimer = null;
+
+
+if (feedbackForm) {
+
+    feedbackForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        if (!feedbackForm.reportValidity()) {
+            return;
+        }
+
+        const originalButton = submitFeedback.innerHTML;
+
+        submitFeedback.disabled = true;
+
+        submitFeedback.innerHTML = `
+            <i class="fa-solid fa-spinner fa-spin"></i>
+            Mengirim pesan...
+        `;
+
+        try {
+
+            const formData = new FormData(feedbackForm);
+
+            formData.append(
+                "_subject",
+                "Kritik dan Saran - Felicia Ayunadya Workspace"
+            );
+
+            formData.append(
+                "_template",
+                "table"
+            );
+
+            formData.append(
+                "_captcha",
+                "true"
+            );
+
+            const response = await fetch(FEEDBACK_ENDPOINT, {
+
+                method: "POST",
+
+                headers: {
+                    "Accept": "application/json"
+                },
+
+                body: formData
+
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || result.success === "false" || result.success === false) {
+
+                throw new Error(
+                    result.message || "Pesan gagal dikirim."
+                );
+
+            }
+
+            /*
+               Tampilkan ucapan terima kasih.
+            */
+
+            feedbackFormContainer.style.display = "none";
+
+            successMessage.classList.add("show");
+
+            /*
+               Tunggu lima detik, lalu tampilkan
+               kembali formulir dalam keadaan kosong.
+            */
+
+            clearTimeout(feedbackTimer);
+
+            feedbackTimer = setTimeout(function() {
+
+                feedbackForm.reset();
+
+                successMessage.classList.remove("show");
+
+                feedbackFormContainer.style.display = "block";
+
+                submitFeedback.disabled = false;
+
+                submitFeedback.innerHTML = originalButton;
+
+            }, 5000);
+
+
+        } catch (error) {
+
+            console.error("Feedback error:", error);
+
+            alert(
+                "Pesan belum berhasil dikirim. Silakan coba kembali."
+            );
+
+            submitFeedback.disabled = false;
+
+            submitFeedback.innerHTML = originalButton;
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   22. INITIALIZATION
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    renderAll();
+
+    showPage("beranda");
+
+});
+
