@@ -1,7 +1,6 @@
-
 /* =========================================
    FELICIA AYUNADYA WORKSPACE
-   STYLE.CSS - FULL VERSION
+   STYLE.CSS
 ========================================= */
 
 /* RESET */
@@ -283,6 +282,11 @@ img {
     font-weight: 700;
 }
 
+.connect-link i {
+    margin-left: 5px;
+    font-size: 9px;
+}
+
 .suggestion-link {
     margin-top: auto;
 }
@@ -428,7 +432,7 @@ img {
     color: #14223b;
     font-size: 29px;
     font-weight: 700;
-    letter-spacing: -1px;
+    letter-spacing: -0.8px;
 }
 
 .welcome-section p {
@@ -437,7 +441,9 @@ img {
     line-height: 1.7;
 }
 
-/* PROFILE CARD */
+/* =========================================
+   PROFILE CARD
+========================================= */
 
 .profile-card {
     overflow: hidden;
@@ -508,6 +514,23 @@ img {
     font-size: 11px;
 }
 
+.student-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #eaf6ef;
+    color: #287c58;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.student-status i {
+    font-size: 7px;
+}
+
 .profile-details {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -532,7 +555,7 @@ img {
 }
 
 /* =========================================
-   SKILL DAN PENGALAMAN
+   CONTENT SECTION
 ========================================= */
 
 .content-section {
@@ -558,80 +581,92 @@ img {
     font-size: 11px;
 }
 
-/* SKILL CARD */
+/* =========================================
+   SKILL
+========================================= */
 
-.skill-card {
-    display: flex;
-    align-items: center;
-    gap: 16px;
+.skill-group {
     padding: 19px;
+    margin-bottom: 13px;
     background: white;
     border: 1px solid var(--line);
     border-radius: 12px;
 }
 
-.skill-icon {
-    width: 46px;
-    height: 46px;
-    flex-shrink: 0;
-    border-radius: 11px;
-    background: #eaf3ff;
-    color: #2672bd;
-    display: grid;
-    place-items: center;
-    font-size: 21px;
-}
-
-.skill-title {
+.skill-category-title {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
+    gap: 9px;
+    margin-bottom: 15px;
+    color: #33445e;
+    font-size: 12px;
+    font-weight: 700;
 }
 
-.skill-title h3 {
-    color: var(--ink);
+.skill-category-title i {
+    color: #3979bd;
+    font-size: 14px;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.skill-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid #e7edf5;
+    border-radius: 7px;
+    background: #f8fafd;
+    color: #42536b;
+    font-size: 11px;
+    transition: 0.2s ease;
+}
+
+.skill-item:hover {
+    border-color: #c8d9ef;
+    background: #f0f5fc;
+}
+
+.skill-item i {
+    color: #3979bd;
     font-size: 13px;
 }
 
-.skill-status {
-    padding: 5px 8px;
-    border-radius: 20px;
-    background: #e8f7ef;
-    color: #287c58;
-    font-size: 9px;
-}
-
-.skill-information p {
-    margin-top: 7px;
-    color: var(--muted);
-    font-size: 11px;
-    line-height: 1.6;
-}
-
-/* COMPANY CARD */
+/* =========================================
+   COMPANY CARD
+========================================= */
 
 .company-card {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 16px;
-    padding: 19px;
+    padding: 20px;
     background: white;
     border: 1px solid var(--line);
     border-radius: 12px;
 }
 
 .company-logo {
-    width: 46px;
-    height: 46px;
+    width: 52px;
+    height: 52px;
     flex-shrink: 0;
     border-radius: 11px;
     background: #142b50;
     color: white;
     display: grid;
     place-items: center;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.company-information {
+    min-width: 0;
 }
 
 .company-information .eyebrow {
@@ -641,28 +676,35 @@ img {
 .company-information h3 {
     margin-top: 5px;
     color: var(--ink);
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .company-information p {
-    margin-top: 7px;
+    margin-top: 6px;
     color: var(--muted);
     font-size: 11px;
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
-/* TEXT BUTTON */
+.company-information .company-role {
+    color: #456a9d;
+    font-weight: 600;
+}
 
-.text-button {
-    border: none;
-    background: transparent;
-    color: #2867b5;
-    font-size: 11px;
-    font-weight: 700;
+.company-address {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    margin-top: 9px !important;
+}
+
+.company-address i {
+    margin-top: 3px;
+    color: #557ba9;
 }
 
 /* =========================================
-   PEKERJAAN DAN FOLDER
+   PAGE INTRODUCTION
 ========================================= */
 
 .page-introduction {
@@ -674,7 +716,7 @@ img {
     color: #14223b;
     font-size: 29px;
     font-weight: 700;
-    letter-spacing: -1px;
+    letter-spacing: -0.8px;
 }
 
 .page-introduction p {
@@ -683,7 +725,9 @@ img {
     line-height: 1.7;
 }
 
-/* ARCHIVE TOOLBAR */
+/* =========================================
+   ARCHIVE TOOLBAR
+========================================= */
 
 .archive-toolbar {
     display: flex;
@@ -716,15 +760,15 @@ img {
     font-size: 11px;
 }
 
-/* FILE GRID */
+/* =========================================
+   FILE GRID
+========================================= */
 
 .file-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 15px;
 }
-
-/* FILE CARD */
 
 .file-card {
     min-width: 0;
@@ -847,7 +891,9 @@ img {
     background: #dceaff;
 }
 
-/* EMPTY STATE */
+/* =========================================
+   EMPTY STATE
+========================================= */
 
 .empty-inline {
     grid-column: 1 / -1;
@@ -885,87 +931,40 @@ img {
    TO-DO LIST
 ========================================= */
 
-.todo-add {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 17px;
-}
-
-.todo-add input {
-    flex: 1;
-    min-width: 0;
-    padding: 12px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    outline: none;
-    background: white;
-    color: var(--ink);
-}
-
-.todo-add input:focus {
-    border-color: #6d9bd5;
-}
-
-.todo-add button {
-    padding: 0 17px;
-    border: none;
-    border-radius: 8px;
-    background: #245da7;
-    color: white;
-    font-weight: 700;
-}
-
-.todo-add button:hover {
-    background: #194a89;
-}
-
 .todo-list {
     display: grid;
-    gap: 9px;
+    gap: 11px;
+    max-width: 760px;
 }
 
 .todo-item {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 13px 15px;
+    gap: 13px;
+    padding: 17px 18px;
     border: 1px solid var(--line);
-    border-radius: 9px;
+    border-radius: 10px;
     background: white;
-}
-
-.todo-item label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-}
-
-.todo-item label span {
-    overflow-wrap: anywhere;
     color: var(--ink);
     font-size: 12px;
+    transition: 0.2s ease;
 }
 
-.todo-item.done label span {
-    color: #9aa4b2;
-    text-decoration: line-through;
+.todo-item:hover {
+    border-color: #cbd9ed;
+    background: #fbfcfe;
 }
 
-.todo-item input {
-    accent-color: #245da7;
-}
-
-.todo-delete {
-    padding: 5px;
-    border: none;
-    background: transparent;
-    color: #a4adba;
-}
-
-.todo-delete:hover {
-    color: #d34e4e;
+.todo-check {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: #edf4ff;
+    color: #3979bd;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
 }
 
 /* =========================================
@@ -1029,6 +1028,7 @@ img {
 /* FEEDBACK FORM CARD */
 
 .feedback-form-card {
+    min-width: 0;
     padding: 25px;
     border: 1px solid var(--line);
     border-radius: 14px;
@@ -1131,21 +1131,29 @@ img {
     line-height: 1.5;
 }
 
+.form-status:empty {
+    display: none;
+}
+
 /* SUCCESS MESSAGE */
 
 .success-message {
     display: none;
+    min-height: 330px;
     padding: 55px 15px;
     text-align: center;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
 }
 
 .success-message.show {
-    display: block;
+    display: flex;
 }
 
 .success-icon {
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
     margin: 0 auto 16px;
     border-radius: 50%;
     background: #e7f7ee;
@@ -1156,11 +1164,12 @@ img {
 }
 
 .success-message h2 {
-    color: var(--ink);
-    font-size: 19px;
+    color: var(--green);
+    font-size: 18px;
 }
 
 .success-message p {
+    max-width: 300px;
     margin-top: 9px;
     color: var(--muted);
     font-size: 11px;
@@ -1189,7 +1198,6 @@ img {
 ========================================= */
 
 @media (max-width: 1050px) {
-
     .sidebar {
         width: 225px;
     }
@@ -1210,6 +1218,13 @@ img {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .feedback-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .feedback-information {
+        min-height: 260px;
+    }
 }
 
 /* =========================================
@@ -1217,7 +1232,6 @@ img {
 ========================================= */
 
 @media (max-width: 760px) {
-
     .sidebar {
         position: relative;
         width: 100%;
@@ -1314,7 +1328,6 @@ img {
         align-items: flex-start;
         flex-direction: column;
     }
-
 }
 
 /* =========================================
@@ -1322,7 +1335,6 @@ img {
 ========================================= */
 
 @media (max-width: 420px) {
-
     .topbar {
         align-items: flex-start;
         flex-direction: column;
@@ -1355,13 +1367,23 @@ img {
         max-width: none;
     }
 
-    .skill-card,
+    .skill-list {
+        gap: 7px;
+    }
+
+    .skill-item {
+        font-size: 10px;
+    }
+
     .company-card {
-        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .company-information h3 {
+        font-size: 12px;
     }
 
     .feedback-information {
         padding: 22px;
     }
-
 }
