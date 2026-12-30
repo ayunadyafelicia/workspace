@@ -1,4 +1,3 @@
-
 /* =========================================
    FELICIA AYUNADYA WORKSPACE
    MAIN JAVASCRIPT
@@ -70,13 +69,9 @@ let activeFolder = "Semua";
 ========================================= */
 
 const navItems = document.querySelectorAll(".nav-item");
-
 const pageSections = document.querySelectorAll(".page-section");
-
 const pageTitle = document.getElementById("page-title");
-
 const globalSearch = document.getElementById("global-search");
-
 const folderFilter = document.getElementById("folder-filter");
 
 
@@ -165,21 +160,13 @@ document.addEventListener("click", function(event) {
     const pageButton = event.target.closest("[data-page]");
 
     if (pageButton) {
-
-        const page = pageButton.dataset.page;
-
-        showPage(page);
-
+        showPage(pageButton.dataset.page);
     }
 
     const folderButton = event.target.closest("[data-folder]");
 
     if (folderButton) {
-
-        const folder = folderButton.dataset.folder;
-
-        openFolder(folder);
-
+        openFolder(folderButton.dataset.folder);
     }
 
 });
@@ -347,11 +334,8 @@ function renderFiles(containerId, data) {
     if (!container) return;
 
     if (!data || data.length === 0) {
-
         showEmptyState(container);
-
         return;
-
     }
 
     container.innerHTML = data.map(file => {
@@ -373,12 +357,16 @@ function renderAll() {
 
     renderFiles(
         "recent-files",
-        recentFiles.map(name => files.find(file => file.name === name)).filter(Boolean)
+        recentFiles.map(name =>
+            files.find(file => file.name === name)
+        ).filter(Boolean)
     );
 
     renderFiles(
         "favorite-files",
-        favoriteFiles.map(name => files.find(file => file.name === name)).filter(Boolean)
+        favoriteFiles.map(name =>
+            files.find(file => file.name === name)
+        ).filter(Boolean)
     );
 
 }
@@ -412,11 +400,6 @@ function openFile(fileName) {
 
     renderAll();
 
-    /*
-       File berada di direktori utama repository GitHub.
-       URL relatif akan mengikuti lokasi halaman GitHub Pages.
-    */
-
     const fileURL = encodeURI("./" + file.name);
 
     window.open(fileURL, "_blank", "noopener,noreferrer");
@@ -433,11 +416,7 @@ document.addEventListener("click", function(event) {
     const openButton = event.target.closest("[data-open]");
 
     if (openButton) {
-
-        const fileName = openButton.dataset.open;
-
-        openFile(fileName);
-
+        openFile(openButton.dataset.open);
     }
 
 });
@@ -598,11 +577,16 @@ if (globalSearch) {
 
 document.addEventListener("keydown", function(event) {
 
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    if (
+        (event.ctrlKey || event.metaKey) &&
+        event.key.toLowerCase() === "k"
+    ) {
 
         event.preventDefault();
 
-        globalSearch.focus();
+        if (globalSearch) {
+            globalSearch.focus();
+        }
 
     }
 
@@ -625,44 +609,28 @@ document.addEventListener("keydown", function(event) {
    21. FEEDBACK FORM
 ========================================= */
 
-const feedbackForm = document.getElementById(
-    "feedback-form"
-);
+const feedbackForm = document.getElementById("feedback-form");
 
-const successMessage = document.getElementById(
-    "success-message"
-);
+const successMessage = document.getElementById("success-message");
 
 const feedbackFormContainer = document.getElementById(
     "feedback-form-container"
 );
 
-const submitFeedback = document.getElementById(
-    "submit-feedback"
-);
-
-
-/*
-   FormSubmit AJAX endpoint.
-   Email penerima: ayunadyafelicia@gmail.com
-*/
+const submitFeedback = document.getElementById("submit-feedback");
 
 const FEEDBACK_ENDPOINT =
     "https://formsubmit.co/ajax/ayunadyafelicia@gmail.com";
 
-
 let feedbackTimer = null;
 
-
-if (feedbackForm) {
+if (feedbackForm && submitFeedback) {
 
     feedbackForm.addEventListener("submit", async function(event) {
 
         event.preventDefault();
 
-        if (!feedbackForm.reportValidity()) {
-            return;
-        }
+        if (!feedbackForm.reportValidity()) return;
 
         const originalButton = submitFeedback.innerHTML;
 
@@ -682,15 +650,7 @@ if (feedbackForm) {
                 "Kritik dan Saran - Felicia Ayunadya Workspace"
             );
 
-            formData.append(
-                "_template",
-                "table"
-            );
-
-            formData.append(
-                "_captcha",
-                "true"
-            );
+            formData.append("_template", "table");
 
             const response = await fetch(FEEDBACK_ENDPOINT, {
 
@@ -704,28 +664,41 @@ if (feedbackForm) {
 
             });
 
-            const result = await response.json();
+            let result;
 
-            if (!response.ok || result.success === "false" || result.success === false) {
+            try {
+
+                result = await response.json();
+
+            } catch (parseError) {
 
                 throw new Error(
-                    result.message || "Pesan gagal dikirim."
+                    "Server tidak mengirim respons yang dapat dibaca."
                 );
 
             }
 
-            /*
-               Tampilkan ucapan terima kasih.
-            */
+            console.log("FormSubmit response:", result);
 
-            feedbackFormContainer.style.display = "none";
+            const success =
+                String(result.success).toLowerCase() === "true";
 
-            successMessage.classList.add("show");
+            if (!response.ok || !success) {
 
-            /*
-               Tunggu lima detik, lalu tampilkan
-               kembali formulir dalam keadaan kosong.
-            */
+                throw new Error(
+                    result.message ||
+                    `Pengiriman gagal (HTTP ${response.status}). Periksa aktivasi email FormSubmit.`
+                );
+
+            }
+
+            if (feedbackFormContainer) {
+                feedbackFormContainer.style.display = "none";
+            }
+
+            if (successMessage) {
+                successMessage.classList.add("show");
+            }
 
             clearTimeout(feedbackTimer);
 
@@ -733,9 +706,13 @@ if (feedbackForm) {
 
                 feedbackForm.reset();
 
-                successMessage.classList.remove("show");
+                if (successMessage) {
+                    successMessage.classList.remove("show");
+                }
 
-                feedbackFormContainer.style.display = "block";
+                if (feedbackFormContainer) {
+                    feedbackFormContainer.style.display = "block";
+                }
 
                 submitFeedback.disabled = false;
 
@@ -743,13 +720,14 @@ if (feedbackForm) {
 
             }, 5000);
 
-
         } catch (error) {
 
             console.error("Feedback error:", error);
 
             alert(
-                "Pesan belum berhasil dikirim. Silakan coba kembali."
+                "Pesan belum berhasil dikirim. " +
+                (error.message ||
+                    "Silakan periksa koneksi dan aktivasi email FormSubmit.")
             );
 
             submitFeedback.disabled = false;
@@ -774,4 +752,3 @@ document.addEventListener("DOMContentLoaded", function() {
     showPage("beranda");
 
 });
-
