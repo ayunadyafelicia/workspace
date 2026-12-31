@@ -1,11 +1,1396 @@
+Sudah saya perbaiki semua sesuai arahan di 4 screenshot itu — diarahkan menjadi **Personal Geospatial Workspace** dengan struktur editorial yang lebih personal (tidak semuanya dibungkus kartu kotak seperti *dashboard generator*):
+
+- **Header & Profil Editorial (Gradasi Biru–Hitam)**:
+  - *"Halo, saya Felicia."* — *"Saya mengolah data spasial menjadi informasi yang bermakna."*
+  - Kartu profil ringkas (`FA` + `Felicia Ayunadya`, `Universitas Gadjah Mada · Yogyakarta`, fokus GIS, penginderaan jauh, analisis spasial, dan survei pemetaan).
+  - **Statistik ringkas** (`06 Berkas`, `00 Favorit`, `02 To-do`) tampil ringan di bawah profil, bukan kotak KPI besar.
+- **Identitas KPJ yang Nyata**: bagian **Proyek & Visualisasi Spasial** dengan **peta interaktif (Kolaka SJS ↔ Yogyakarta UGM)** plus *layer switcher* (`Peta Lokasi` / `Kontur Elevasi` / `Grid Survei`) sehingga karakter Kartografi & Penginderaan Jauh langsung terlihat.
+- **Pengalaman Magang Deskriptif**: `PT Satria Jaya Sultra — Administrasi` lengkap dengan alamat Kolaka dan deskripsi pengalaman magang (bukan sekadar 1 baris nama instansi).
+- **Kompetensi Jujur**: hanya menampilkan perangkat & alat survei yang benar-benar dikuasai (`ArcGIS`, `QGIS`, `Google Earth Engine`, `Agisoft Metashape`, `Drone`, `GNSS`, `Theodolite`) dengan deskripsi fungsi yang jujur tanpa persentase buatan.
+- **Font, Warna & Fungsi Tetap Konsisten**: font **`Arial, Tahoma, Helvetica, sans-serif`**, tema **gradasi biru–hitam**, **1 file `index.html`** penuh tanpa ruang kosong, **To-do List *read-only***, dan **Kritik & Saran** lewat FormSubmit + cadangan Gmail.
+
+### `index.html` (Lengkap — 1 File)
+
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Felicia Ayunadya - Dokumentasi pekerjaan dan pengalaman magang.">
-    <title>Felicia Ayunadya</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Felicia Ayunadya — Personal Geospatial Workspace · Kartografi dan Penginderaan Jauh UGM.">
+    <title>Felicia Ayunadya — Personal Geospatial Workspace</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --grad-sidebar: linear-gradient(180deg, #0e2240 0%, #07101e 56%, #030509 100%);
+            --grad-dark: linear-gradient(135deg, #060a12 0%, #0c203e 55%, #163663 100%);
+            --grad-btn: linear-gradient(135deg, #173866 0%, #070c14 100%);
+            --grad-btn-hover: linear-gradient(135deg, #214c88 0%, #0f1826 100%);
+
+            --bg: #f5f7fa;
+            --surface: #ffffff;
+            --line: #dfe4ec;
+            --line-strong: #c5cedb;
+            --ink: #1e2733;
+            --ink-soft: #485668;
+            --muted: #6c798b;
+            --accent: #173866;
+            --map-cyan: #6db0f2;
+            --green: #1e6b40;
+            --green-soft: #e8f5ed;
+            --amber: #b87a08;
+            --danger: #a63434;
+
+            --font-main: Arial, Tahoma, Helvetica, sans-serif;
+        }
+
+        [hidden] { display: none !important; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--bg);
+            color: var(--ink);
+            font-size: 12.5px;
+            line-height: 1.55;
+            letter-spacing: normal;
+        }
+
+        button, input, select, textarea {
+            font-family: var(--font-main);
+            font-size: inherit;
+            color: inherit;
+            letter-spacing: normal;
+        }
+
+        button { cursor: pointer; }
+        a { color: inherit; text-decoration: none; }
+        img { max-width: 100%; display: block; }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid #5e9be2;
+            outline-offset: 2px;
+        }
+
+        .hp-field {
+            position: absolute;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+        }
+
+        /* KUNCI UKURAN IKON SVG */
+        svg.icon {
+            display: block;
+            width: 14px;
+            height: 14px;
+            min-width: 14px;
+            max-width: 14px;
+            min-height: 14px;
+            max-height: 14px;
+            flex-shrink: 0;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.85;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        svg.icon-sm {
+            width: 12px;
+            height: 12px;
+            min-width: 12px;
+            max-width: 12px;
+            min-height: 12px;
+            max-height: 12px;
+        }
+        svg.icon-md {
+            width: 16px;
+            height: 16px;
+            min-width: 16px;
+            max-width: 16px;
+            min-height: 16px;
+            max-height: 16px;
+        }
+
+        /* LAYOUT */
+        .app-container { min-height: 100vh; }
+
+        /* SIDEBAR - GRADASI BIRU HITAM */
+        .sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 224px;
+            background: var(--grad-sidebar);
+            color: #d6e0ee;
+            padding: 16px 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            overflow-y: auto;
+            z-index: 40;
+        }
+        .sidebar::-webkit-scrollbar { width: 4px; }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.16);
+            border-radius: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 5px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        }
+        .brand-mark {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+            border-radius: 7px;
+            background: linear-gradient(145deg, #25528d, #0a1424);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #fff;
+            display: grid;
+            place-items: center;
+        }
+        .brand-text { min-width: 0; }
+        .brand-text strong {
+            display: block;
+            font-size: 13px;
+            color: #fff;
+            line-height: 1.2;
+        }
+        .brand-text span {
+            display: block;
+            font-size: 10.5px;
+            color: #8ea3c0;
+            margin-top: 2px;
+        }
+
+        .menu-heading {
+            padding: 0 8px 5px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #7c93b4;
+            text-transform: uppercase;
+        }
+
+        .sidebar-nav,
+        .folder-navigation {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .nav-item,
+        .folder-link {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: #b7c6da;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 9px;
+            border-radius: 6px;
+            text-align: left;
+            font-size: 12px;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .nav-item:hover,
+        .folder-link:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+        .nav-item.active,
+        .folder-link.selected {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            font-weight: 700;
+            box-shadow: inset 2px 0 0 var(--map-cyan);
+        }
+
+        .nav-count {
+            margin-left: auto;
+            padding: 1px 6px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.11);
+            font-size: 10px;
+            color: #b7d2f5;
+        }
+        .nav-count:empty { display: none; }
+
+        .folder-link { padding: 6px 9px; font-size: 11.5px; }
+
+        .sidebar-contact {
+            margin-top: auto;
+            padding: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 7px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .contact-title {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            color: #7c94b5;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+        .contact-email {
+            display: block;
+            font-size: 11px;
+            color: #dce6f5;
+            overflow-wrap: anywhere;
+        }
+        .contact-email:hover { text-decoration: underline; }
+        .contact-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 7px;
+        }
+        .contact-link,
+        .copy-email-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            border: none;
+            background: transparent;
+            padding: 0;
+            font-size: 11px;
+            font-weight: 700;
+            color: #8cbaf2;
+        }
+        .contact-link:hover,
+        .copy-email-btn:hover { color: #c4deff; }
+
+        .feedback-nav {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .sidebar-datum {
+            padding: 0 6px;
+            font-size: 10px;
+            color: #6b809f;
+        }
+
+        /* MAIN */
+        .main-content {
+            margin-left: 224px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            height: 52px;
+            padding: 0 26px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .topbar-left {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            min-width: 0;
+        }
+        .topbar-left h1 {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+        .topbar-sep { color: var(--line-strong); }
+        .date-label {
+            font-size: 11px;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .search-box {
+            width: 255px;
+            max-width: 100%;
+            height: 31px;
+            padding: 0 10px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: var(--bg);
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .search-box:focus-within {
+            border-color: var(--accent);
+            background: var(--surface);
+        }
+        .search-box input {
+            width: 100%;
+            min-width: 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--ink);
+            font-size: 11.5px;
+        }
+        .search-box input::placeholder { color: #838f9f; font-style: italic; }
+
+        .page-content {
+            width: 100%;
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 20px 26px 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.16s ease;
+        }
+        .page-section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(3px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-intro { margin-bottom: 14px; }
+        .page-intro h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .page-intro p {
+            margin-top: 3px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* BERANDA EDITORIAL HEADER */
+        .editorial-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 16px;
+        }
+        .editorial-kicker {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .editorial-header h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+        .editorial-lead {
+            margin-top: 4px;
+            font-size: 13.5px;
+            color: var(--ink-soft);
+            font-weight: 700;
+        }
+        .editorial-sub {
+            margin-top: 2px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        .workspace-pill {
+            padding: 4px 10px;
+            border-radius: 5px;
+            background: var(--green-soft);
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* KARTU PROFIL EDITORIAL (GRADASI BIRU HITAM) */
+        .profile-banner {
+            position: relative;
+            overflow: hidden;
+            border-radius: 9px;
+            background: var(--grad-dark);
+            color: #e4ecf7;
+            padding: 18px 22px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+            gap: 18px;
+            align-items: center;
+        }
+        .profile-contours {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.18;
+        }
+        .profile-left {
+            position: relative;
+            z-index: 2;
+        }
+        .profile-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .profile-avatar {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .profile-top h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+        }
+        .profile-top p {
+            margin-top: 2px;
+            font-size: 11.5px;
+            color: #a9c1e0;
+        }
+        .student-badge {
+            margin-left: auto;
+            padding: 3px 9px;
+            border-radius: 4px;
+            background: rgba(76, 208, 138, 0.16);
+            border: 1px solid rgba(76, 208, 138, 0.32);
+            color: #7ee3ac;
+            font-size: 10.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .profile-meta-line {
+            margin-top: 12px;
+            padding-top: 11px;
+            border-top: 1px solid rgba(255, 255, 255, 0.11);
+            font-size: 10.5px;
+            color: #8ba6c9;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        .profile-focus {
+            margin-top: 4px;
+            font-size: 12px;
+            color: #dce7f7;
+            line-height: 1.5;
+        }
+
+        .profile-right {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+        .profile-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .hero-btn-primary,
+        .hero-btn-ghost {
+            height: 31px;
+            padding: 0 13px;
+            border-radius: 5px;
+            font-size: 11.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .hero-btn-primary {
+            border: 1px solid #e9f1fc;
+            background: #e9f1fc;
+            color: #0b1b33;
+        }
+        .hero-btn-primary:hover { background: #ffffff; }
+        .hero-btn-ghost {
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.06);
+            color: #dce7f7;
+        }
+        .hero-btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+
+        /* RINGKASAN STATISTIK RINGAN (BUKAN ELEMEN UTAMA) */
+        .quiet-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            padding: 13px 2px 14px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 18px;
+        }
+        .quiet-stat {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            background: transparent;
+            text-align: left;
+            padding: 2px 4px;
+            border-radius: 5px;
+            transition: background-color 0.14s ease;
+        }
+        button.quiet-stat:hover { background: #e9eef5; }
+        .quiet-stat svg.icon { color: var(--accent); }
+        .quiet-stat strong {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.15;
+        }
+        .quiet-stat span {
+            display: block;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* GRID BERANDA TANPA RUANG KOSONG */
+        .home-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+            gap: 22px;
+            align-items: start;
+        }
+        .home-col {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section-block-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .section-block-head h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .section-link {
+            border: none;
+            background: transparent;
+            color: var(--accent);
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+        .section-link:hover { text-decoration: underline; }
+        .section-tag {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* MODUL PETA & SPASIAL KPJ */
+        .geo-showcase {
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--grad-dark);
+            border: 1px solid #132849;
+            color: #dce8f7;
+        }
+        .geo-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+            background: rgba(4, 9, 18, 0.35);
+        }
+        .geo-layer-tabs { display: flex; gap: 5px; flex-wrap: wrap; }
+        .geo-tab {
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.04);
+            color: #b7cce6;
+            padding: 3px 9px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .geo-tab.active {
+            border-color: var(--map-cyan);
+            background: rgba(109, 176, 242, 0.22);
+            color: #ffffff;
+        }
+        .geo-loc-btns { display: flex; gap: 5px; }
+        .map-pin-btn {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            color: #b7cce6;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 10.5px;
+        }
+        .map-pin-btn.active {
+            border-color: #4cd08a;
+            background: rgba(76, 208, 138, 0.18);
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .geo-map-wrap {
+            background:
+                linear-gradient(to right, rgba(109, 176, 242, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(109, 176, 242, 0.07) 1px, transparent 1px),
+                #060d18;
+            background-size: 38px 37px;
+            overflow: hidden;
+        }
+        .geo-map-svg {
+            display: block;
+            width: 100%;
+            height: 196px;
+        }
+        .map-island {
+            fill: rgba(122, 162, 212, 0.22);
+            stroke: rgba(161, 198, 240, 0.48);
+            stroke-width: 0.9;
+        }
+        .map-island-focus {
+            fill: rgba(109, 176, 242, 0.34);
+            stroke: rgba(154, 206, 255, 0.8);
+            stroke-width: 1;
+        }
+        .map-contour-layer { display: none; }
+        .geo-showcase[data-layer="contour"] .map-contour-layer { display: block; }
+        .map-grid-layer { display: none; }
+        .geo-showcase[data-layer="survey"] .map-grid-layer { display: block; }
+
+        .map-arc {
+            fill: none;
+            stroke: var(--map-cyan);
+            stroke-width: 1.25;
+            stroke-dasharray: 4 3;
+        }
+        .map-pin { cursor: pointer; }
+        .map-pin-ring {
+            fill: rgba(109, 176, 242, 0.2);
+            stroke: rgba(109, 176, 242, 0.65);
+            stroke-width: 0.9;
+        }
+        .map-pin.active .map-pin-ring {
+            fill: rgba(76, 208, 138, 0.28);
+            stroke: #4cd08a;
+            stroke-width: 1.3;
+        }
+        .map-pin-core { fill: #6db0f2; }
+        .map-pin.active .map-pin-core { fill: #4cd08a; }
+        .map-label {
+            font-family: Arial, Tahoma, Helvetica, sans-serif;
+            font-size: 8.5px;
+            font-weight: 700;
+            fill: #e3eefc;
+            pointer-events: none;
+        }
+        .map-axis-label {
+            font-family: Arial, Tahoma, Helvetica, sans-serif;
+            font-size: 7.5px;
+            fill: rgba(165, 196, 232, 0.65);
+        }
+
+        .map-readout {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border-top: 1px solid rgba(255, 255, 255, 0.09);
+            font-size: 11.5px;
+            color: #c7daf0;
+        }
+        .map-readout strong { color: #ffffff; font-size: 12px; }
+        .map-readout-right {
+            text-align: right;
+            color: #a4c6ec;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        /* PENGALAMAN MAGANG (DESKRIPTIF, BUKAN KARTU KOSONG) */
+        .internship-box {
+            padding: 16px 18px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+        }
+        .internship-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--line);
+        }
+        .company-logo {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            border-radius: 6px;
+            border: 1px solid var(--line);
+            background: #fff;
+            display: grid;
+            place-items: center;
+            padding: 3px;
+            overflow: hidden;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .company-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .internship-head h4 {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .internship-head span {
+            display: block;
+            margin-top: 1px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .internship-loc {
+            margin-top: 10px;
+            font-size: 11.5px;
+            color: var(--muted);
+        }
+        .internship-desc-title {
+            margin-top: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ink);
+        }
+        .internship-desc {
+            margin-top: 3px;
+            font-size: 12px;
+            color: var(--ink-soft);
+            line-height: 1.55;
+        }
+        .internship-meta {
+            margin-top: 10px;
+            padding-top: 9px;
+            border-top: 1px dashed var(--line);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        /* KOMPETENSI EDITORIAL */
+        .skill-section {
+            padding: 15px 17px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .skill-group-title {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+        .skill-chips {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .skill-chips li {
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            color: var(--ink-soft);
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+        .skill-chips li:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .skill-note {
+            font-size: 11.5px;
+            color: var(--muted);
+            line-height: 1.5;
+            padding-top: 8px;
+            border-top: 1px solid var(--line);
+        }
+
+        /* ARSIP FILE */
+        .archive-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            color: var(--ink-soft);
+        }
+        .filter-group select {
+            height: 31px;
+            padding: 0 9px;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            background: var(--surface);
+            font-size: 11.5px;
+        }
+        .result-meta {
+            font-size: 11.5px;
+            color: var(--muted);
+        }
+
+        .file-table {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .file-table-head,
+        .file-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1.9fr) 126px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+        }
+        .compact-table .file-table-head,
+        .compact-table .file-row {
+            grid-template-columns: minmax(0, 1fr) 96px auto;
+        }
+        .compact-table .file-col-desc,
+        .compact-table .file-desc { display: none; }
+
+        .file-table-head {
+            background: #f6f8fb;
+            border-bottom: 1px solid var(--line);
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+        .file-row + .file-row { border-top: 1px solid var(--line); }
+        .file-row:hover { background: #f8fafd; }
+
+        .file-name-cell {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+        }
+        .file-badge {
+            width: 30px;
+            height: 22px;
+            flex-shrink: 0;
+            border-radius: 4px;
+            background: #edf0f4;
+            color: var(--ink-soft);
+            display: grid;
+            place-items: center;
+            font-size: 9px;
+            font-weight: 700;
+        }
+        .file-badge.excel { background: var(--green-soft); color: var(--green); }
+        .file-badge.pdf { background: #fbeaea; color: var(--danger); }
+
+        .file-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--ink);
+            overflow-wrap: anywhere;
+        }
+        .file-folder-tag {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 4px;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            font-size: 10.5px;
+            color: var(--ink-soft);
+            width: fit-content;
+            white-space: nowrap;
+        }
+        .file-desc { font-size: 11.5px; color: var(--muted); }
+        .file-actions { display: flex; align-items: center; gap: 6px; }
+
+        .favorite-button {
+            width: 27px;
+            height: 27px;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            background: var(--surface);
+            color: #93a0b0;
+            display: grid;
+            place-items: center;
+        }
+        .favorite-button:hover { border-color: var(--line-strong); color: var(--amber); }
+        .favorite-button.starred {
+            color: var(--amber);
+            border-color: #e4c371;
+            background: #fff9eb;
+        }
+        .favorite-button.starred svg.icon { fill: currentColor; }
+
+        .file-open {
+            height: 27px;
+            padding: 0 11px;
+            border: none;
+            border-radius: 5px;
+            background: var(--grad-btn);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .file-open:hover { background: var(--grad-btn-hover); }
+
+        .empty-state {
+            padding: 32px 16px;
+            text-align: center;
+            color: var(--muted);
+        }
+        .empty-state strong {
+            display: block;
+            font-size: 13px;
+            color: var(--ink-soft);
+            margin-bottom: 3px;
+        }
+        .empty-state p { font-size: 11.5px; }
+
+        /* TO-DO LIST (FULL WIDTH 2 KOLOM, READ-ONLY) */
+        .todo-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+            gap: 16px;
+            align-items: start;
+        }
+        .todo-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .todo-tabs { display: flex; gap: 5px; flex-wrap: wrap; }
+        .todo-tab {
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--ink-soft);
+            border-radius: 5px;
+            padding: 5px 11px;
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+        .todo-tab:hover { border-color: var(--line-strong); }
+        .todo-tab.active {
+            background: var(--grad-btn);
+            border-color: transparent;
+            color: #fff;
+        }
+        .todo-summary { font-size: 11.5px; color: var(--muted); }
+
+        .todo-list {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .todo-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+        }
+        .todo-item + .todo-item { border-top: 1px solid var(--line); }
+        .todo-dot {
+            width: 8px;
+            height: 8px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #96a2b2;
+        }
+        .todo-item.status-progress .todo-dot { background: #1c4e8a; }
+        .todo-item.status-done .todo-dot { background: var(--green); }
+        .todo-text { flex: 1; font-size: 12px; color: var(--ink); }
+        .todo-item.status-done .todo-text { color: var(--muted); text-decoration: line-through; }
+        .todo-status-badge {
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 10.5px;
+            font-weight: 700;
+            white-space: nowrap;
+            background: #eff2f6;
+            color: var(--ink-soft);
+        }
+        .todo-item.status-progress .todo-status-badge { background: #e8f0fa; color: #163d6e; }
+        .todo-item.status-done .todo-status-badge { background: var(--green-soft); color: var(--green); }
+
+        .progress-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 15px 16px;
+        }
+        .progress-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            border-radius: 6px;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            overflow: hidden;
+            margin: 10px 0 12px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--grad-btn);
+            width: 0%;
+            transition: width 0.25s ease;
+        }
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .progress-stat {
+            padding: 9px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            text-align: center;
+        }
+        .progress-stat strong { display: block; font-size: 16px; color: var(--accent); }
+        .progress-stat span { font-size: 10.5px; color: var(--muted); }
+        .progress-note {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid var(--line);
+            font-size: 11.5px;
+            color: var(--muted);
+        }
+
+        /* KRITIK DAN SARAN */
+        .feedback-layout {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 16px;
+            align-items: stretch;
+        }
+        .feedback-info {
+            padding: 22px;
+            border-radius: 8px;
+            background: var(--grad-dark);
+            color: #d6dfec;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .info-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #82a8d8;
+            text-transform: uppercase;
+        }
+        .feedback-info h3 {
+            margin-top: 6px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+        }
+        .feedback-info p {
+            margin-top: 7px;
+            font-size: 12px;
+            color: #b5c3d6;
+            line-height: 1.6;
+        }
+        .info-email {
+            margin-top: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #a6cbff;
+            overflow-wrap: anywhere;
+        }
+        .info-email:hover { text-decoration: underline; }
+        .info-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+        .info-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.06);
+            color: #e6eef9;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .info-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+        .feedback-form-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 18px 20px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 11px;
+        }
+        .form-group label { font-size: 12px; font-weight: 700; color: var(--ink); }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            background: var(--surface);
+            font-size: 12px;
+            color: var(--ink);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent);
+            outline: none;
+        }
+        .form-group textarea { resize: vertical; min-height: 98px; }
+
+        .btn-primary,
+        .btn-secondary {
+            height: 35px;
+            padding: 0 14px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+        .btn-primary { background: var(--grad-btn); color: #fff; }
+        .btn-primary:hover { background: var(--grad-btn-hover); }
+        .btn-primary:disabled { opacity: 0.65; cursor: wait; }
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--ink);
+            border-color: var(--line);
+        }
+        .btn-secondary:hover { background: var(--bg); }
+        .submit-button { width: 100%; }
+
+        .form-status {
+            margin-top: 9px;
+            font-size: 11.5px;
+            color: var(--danger);
+            line-height: 1.5;
+        }
+        .form-status:empty { display: none; }
+        .form-status .fallback-link {
+            display: inline-block;
+            margin-top: 4px;
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .success-message { padding: 34px 12px; text-align: center; }
+        .success-icon {
+            width: 38px;
+            height: 38px;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            background: var(--green-soft);
+            color: var(--green);
+            display: grid;
+            place-items: center;
+        }
+        .success-message h3 { font-size: 15px; color: var(--green); }
+        .success-message p { margin: 5px 0 15px; font-size: 12px; color: var(--muted); }
+
+        /* FOOTER */
+        .main-footer {
+            margin-top: auto;
+            padding-top: 18px;
+            padding-bottom: 2px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 11px;
+            color: var(--muted);
+            border-top: 1px solid var(--line);
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            padding: 8px 14px;
+            border-radius: 6px;
+            background: var(--grad-btn);
+            color: #fff;
+            font-size: 11.5px;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(7, 14, 28, 0.25);
+            opacity: 0;
+            transform: translateY(8px);
+            pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.18s ease;
+            z-index: 100;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        /* RESPONSIVE */
+        @media (max-width: 1100px) {
+            .profile-banner,
+            .home-grid,
+            .todo-grid { grid-template-columns: 1fr; }
+            .profile-right { align-items: flex-start; }
+        }
+
+        @media (max-width: 960px) {
+            .file-table-head,
+            .file-row { grid-template-columns: minmax(0, 1.8fr) 115px auto; }
+            .file-col-desc, .file-desc { display: none; }
+            .feedback-layout { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 760px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                padding: 12px 14px;
+                gap: 8px;
+            }
+            .brand { padding: 0 0 8px; }
+            .sidebar-nav .menu-heading,
+            .sidebar-contact,
+            .sidebar-datum { display: none; }
+            .sidebar-nav,
+            .folder-navigation {
+                flex-direction: row;
+                overflow-x: auto;
+                gap: 4px;
+                padding-bottom: 2px;
+            }
+            .nav-item,
+            .folder-link {
+                width: auto;
+                flex-shrink: 0;
+                white-space: nowrap;
+                padding: 6px 9px;
+            }
+            .feedback-nav { align-self: flex-start; width: auto; }
+            .main-content { margin-left: 0; }
+            .topbar {
+                position: static;
+                height: auto;
+                padding: 10px 14px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+            .topbar-sep, .date-label { display: none; }
+            .search-box { width: 100%; }
+            .page-content { padding: 14px; }
+            .editorial-header { flex-direction: column; align-items: flex-start; }
+            .profile-top { flex-wrap: wrap; }
+            .student-badge { margin-left: 0; }
+            .form-row { grid-template-columns: 1fr; }
+            .file-table-head { display: none; }
+            .file-row,
+            .compact-table .file-row {
+                grid-template-columns: 1fr;
+                gap: 7px;
+            }
+            .file-actions { justify-content: flex-end; }
+        }
+
+        @media (max-width: 480px) {
+            .progress-stats { grid-template-columns: 1fr; }
+            .archive-toolbar { flex-direction: column; align-items: stretch; }
+            .filter-group select { flex: 1; }
+            .main-footer { flex-direction: column; }
+            .map-readout { flex-direction: column; align-items: flex-start; }
+            .map-readout-right { text-align: left; }
+        }
+    </style>
 </head>
 <body>
 
@@ -13,61 +1398,66 @@
 
     <aside class="sidebar" id="sidebar">
         <div class="brand">
-            <div class="brand-mark">F</div>
+            <div class="brand-mark" aria-hidden="true">
+                <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><path d="m14.8 9.2-1.8 4.8-4.8 1.8 1.8-4.8Z"/></svg>
+            </div>
             <div class="brand-text">
                 <strong>Felicia Ayunadya</strong>
-                <span>Kartografi &amp; Penginderaan Jauh</span>
+                <span>KPJ &middot; UGM</span>
             </div>
         </div>
 
         <nav class="sidebar-nav" aria-label="Menu utama">
-            <div class="menu-heading">Menu Utama</div>
+            <div class="menu-heading">Navigasi</div>
             <button type="button" class="nav-item active" data-page="beranda" aria-current="page">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
+                <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
                 <span>Beranda</span>
             </button>
             <button type="button" class="nav-item" data-page="pekerjaan">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+                <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
                 <span>Pekerjaan</span>
                 <span class="nav-count" id="count-files"></span>
             </button>
             <button type="button" class="nav-item" data-page="todo">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 4.8M3.5 12l1.2 1.2L7 10.8M3.5 18l1.2 1.2L7 16.8"/></svg>
+                <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 4.8M3.5 12l1.2 1.2L7 10.8M3.5 18l1.2 1.2L7 16.8"/></svg>
                 <span>To-do List</span>
             </button>
             <button type="button" class="nav-item" data-page="terakhir">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
                 <span>Terakhir Dibuka</span>
             </button>
             <button type="button" class="nav-item" data-page="berbintang">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.8 6.7 19.6l1-5.8-4.2-4.1 5.9-.9Z"/></svg>
+                <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.8 6.7 19.6l1-5.8-4.2-4.1 5.9-.9Z"/></svg>
                 <span>Berbintang</span>
                 <span class="nav-count" id="count-favorite"></span>
             </button>
         </nav>
 
         <div class="sidebar-folders">
-            <div class="menu-heading">Folder</div>
+            <div class="menu-heading">Folder Arsip</div>
             <nav class="folder-navigation" id="sidebar-folders" aria-label="Folder pekerjaan"></nav>
         </div>
 
         <div class="sidebar-contact">
             <span class="contact-title">Kontak</span>
             <a class="contact-email" href="mailto:ayunadyafelicia@gmail.com">ayunadyafelicia@gmail.com</a>
-            <a class="contact-link"
-               href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ayunadyafelicia@gmail.com"
-               target="_blank" rel="noopener noreferrer">
-                Kirim lewat Gmail
-                <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
+            <div class="contact-actions">
+                <a class="contact-link"
+                   href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ayunadyafelicia@gmail.com"
+                   target="_blank" rel="noopener noreferrer">
+                    Gmail
+                    <svg class="icon icon-sm" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                </a>
+                <button type="button" class="copy-email-btn" data-copy-email>Salin</button>
+            </div>
         </div>
 
         <button type="button" class="nav-item feedback-nav" data-page="kritik">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+            <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
             <span>Kritik dan Saran</span>
         </button>
 
-        <div class="sidebar-bottom" id="sidebar-year"></div>
+        <div class="sidebar-datum" id="sidebar-year">WGS 84 &middot; UTM 51S</div>
     </aside>
 
     <main class="main-content">
@@ -75,11 +1465,12 @@
         <header class="topbar">
             <div class="topbar-left">
                 <h1 id="page-title">Beranda</h1>
+                <span class="topbar-sep" aria-hidden="true">/</span>
                 <span class="date-label" id="current-date"></span>
             </div>
             <div class="search-box">
-                <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                <input type="search" id="global-search" placeholder="Cari file atau folder..." aria-label="Cari file atau folder">
+                <svg class="icon icon-sm" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" id="global-search" placeholder="Search here..." aria-label="Cari berkas atau folder">
             </div>
         </header>
 
@@ -88,86 +1479,263 @@
             <!-- BERANDA -->
             <section class="page-section active" id="page-beranda">
 
-                <div class="page-intro">
-                    <h2>Halo, saya Felicia Ayunadya.</h2>
-                    <p>Dokumentasi pekerjaan, berkas magang, dan daftar kegiatan yang sedang berjalan.</p>
+                <!-- HEADER EDITORIAL -->
+                <div class="editorial-header">
+                    <div>
+                        <div class="editorial-kicker">Personal Geospatial Workspace &middot; 2026</div>
+                        <h2>Halo, saya Felicia.</h2>
+                        <p class="editorial-lead">Saya mengolah data spasial menjadi informasi yang bermakna.</p>
+                        <p class="editorial-sub">Ruang dokumentasi pekerjaan, proyek pemetaan, pengalaman magang, dan pengembangan keterampilan.</p>
+                    </div>
+                    <span class="workspace-pill">Workspace aktif</span>
                 </div>
 
-                <!-- PROFIL -->
-                <div class="profile-card">
-                    <div class="profile-cover" aria-hidden="true"></div>
-                    <div class="profile-body">
-                        <div class="profile-head">
-                            <!-- Ganti isi div ini dengan <img src="foto.jpg" alt="Felicia Ayunadya"> jika ingin memakai foto -->
+                <!-- PROFIL RINGKAS (GRADASI BIRU HITAM) -->
+                <div class="profile-banner">
+                    <svg class="profile-contours" viewBox="0 0 900 220" preserveAspectRatio="none" aria-hidden="true">
+                        <g fill="none" stroke="#85bdf7" stroke-width="0.8">
+                            <path d="M-20,180 C120,120 230,200 380,145 C520,90 660,170 810,110 C860,90 900,100 920,85"/>
+                            <path d="M-20,140 C130,85 245,160 395,105 C535,52 675,130 825,72 C870,54 900,62 920,48"/>
+                            <path d="M-20,95 C140,48 260,115 410,65 C555,18 690,88 840,35"/>
+                        </g>
+                    </svg>
+
+                    <div class="profile-left">
+                        <div class="profile-top">
+                            <!-- Ganti FA dengan <img src="foto.jpg" alt="Felicia Ayunadya"> jika ingin pakai foto -->
                             <div class="profile-avatar">FA</div>
-                            <div class="profile-title">
+                            <div>
                                 <h3>Felicia Ayunadya</h3>
-                                <p>Kartografi dan Penginderaan Jauh &middot; Universitas Gadjah Mada</p>
+                                <p>Kartografi dan Penginderaan Jauh</p>
                             </div>
-                            <span class="status-badge">Mahasiswa Aktif</span>
+                            <span class="student-badge">Mahasiswa</span>
                         </div>
-
-                        <dl class="profile-details">
-                            <div class="detail-item">
-                                <dt>Program Studi</dt>
-                                <dd>Kartografi dan Penginderaan Jauh</dd>
-                            </div>
-                            <div class="detail-item">
-                                <dt>Universitas</dt>
-                                <dd>Universitas Gadjah Mada</dd>
-                            </div>
-                            <div class="detail-item">
-                                <dt>Fokus</dt>
-                                <dd>GIS, Penginderaan Jauh, Survei Pemetaan</dd>
-                            </div>
-                            <div class="detail-item">
-                                <dt>Perusahaan</dt>
-                                <dd>PT Satria Jaya Sultra</dd>
-                            </div>
-                        </dl>
+                        <div class="profile-meta-line">Universitas Gadjah Mada &middot; Yogyakarta</div>
+                        <p class="profile-focus">Fokus pada sistem informasi geografis, penginderaan jauh, analisis spasial, dan survei pemetaan.</p>
                     </div>
-                </div>
 
-                <!-- SKILL -->
-                <div class="content-section">
-                    <div class="section-heading">
-                        <h3>Skill dan Perangkat</h3>
-                    </div>
-                    <div class="skill-grid">
-                        <div class="card skill-card">
-                            <h4>Software dan Pengolahan Data</h4>
-                            <ul class="skill-list">
-                                <li>ArcGIS</li>
-                                <li>QGIS</li>
-                                <li>Google Earth Engine</li>
-                                <li>Agisoft Metashape</li>
-                            </ul>
-                        </div>
-                        <div class="card skill-card">
-                            <h4>Surveyor</h4>
-                            <ul class="skill-list">
-                                <li>Drone</li>
-                                <li>GNSS</li>
-                                <li>Theodolite</li>
-                            </ul>
+                    <div class="profile-right">
+                        <div class="profile-actions">
+                            <button type="button" class="hero-btn-primary" data-page="pekerjaan">
+                                <svg class="icon icon-sm" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+                                Buka Arsip Berkas
+                            </button>
+                            <button type="button" class="hero-btn-ghost" data-page="kritik">
+                                Kirim Kritik &amp; Saran
+                            </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- TEMPAT MAGANG -->
-                <div class="content-section">
-                    <div class="section-heading">
-                        <h3>Tempat Magang</h3>
+                <!-- STATISTIK RINGKAS (RINGAN, BUKAN KARTU KPI) -->
+                <div class="quiet-stats">
+                    <button type="button" class="quiet-stat" data-page="pekerjaan">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+                        <span>
+                            <strong id="stat-files">06</strong>
+                            <span>Berkas</span>
+                        </span>
+                    </button>
+                    <button type="button" class="quiet-stat" data-page="berbintang">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.8 6.7 19.6l1-5.8-4.2-4.1 5.9-.9Z"/></svg>
+                        <span>
+                            <strong id="stat-favorites">00</strong>
+                            <span>Favorit</span>
+                        </span>
+                    </button>
+                    <button type="button" class="quiet-stat" data-page="todo">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 4.8M3.5 12l1.2 1.2L7 10.8M3.5 18l1.2 1.2L7 16.8"/></svg>
+                        <span>
+                            <strong id="stat-todos">02</strong>
+                            <span>To-do</span>
+                        </span>
+                    </button>
+                    <div class="quiet-stat">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H12a3 3 0 0 0 3-3V9a3 3 0 0 1 3-3"/></svg>
+                        <span>
+                            <strong id="stat-distance">—</strong>
+                            <span>Jarak UGM–Kolaka</span>
+                        </span>
                     </div>
-                    <div class="card company-card">
-                        <div class="company-logo">
-                            <img src="logo-sjs.png" alt="Logo PT Satria Jaya Sultra" onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: 'SJS' }))">
-                        </div>
-                        <div class="company-info">
-                            <h4>PT Satria Jaya Sultra</h4>
-                            <p class="company-role">Administrasi</p>
-                            <p class="company-address">Jl. Poros Kolaka–Pomalaa, Kel. Lamekongga, Kec. Ngapa, Kab. Kolaka, Sulawesi Tenggara</p>
-                        </div>
+                </div>
+
+                <!-- KONTEN UTAMA 2 KOLOM PENUH -->
+                <div class="home-grid">
+                    <!-- KOLOM KIRI: PETA INTERAKTIF KPJ + ARSIP BERKAS -->
+                    <div class="home-col">
+                        <section>
+                            <div class="section-block-head">
+                                <h3>Visualisasi Lokasi &amp; Referensi Spasial</h3>
+                                <span class="section-tag">WGS 84</span>
+                            </div>
+
+                            <div class="geo-showcase" id="geo-showcase" data-layer="map">
+                                <div class="geo-toolbar">
+                                    <div class="geo-layer-tabs" role="tablist" aria-label="Layer peta">
+                                        <button type="button" class="geo-tab active" data-layer="map">Peta Lokasi</button>
+                                        <button type="button" class="geo-tab" data-layer="contour">Kontur Elevasi</button>
+                                        <button type="button" class="geo-tab" data-layer="survey">Grid Survei</button>
+                                    </div>
+                                    <div class="geo-loc-btns">
+                                        <button type="button" class="map-pin-btn active" data-loc="kolaka">Kolaka (SJS)</button>
+                                        <button type="button" class="map-pin-btn" data-loc="ugm">Yogyakarta (UGM)</button>
+                                    </div>
+                                </div>
+
+                                <div class="geo-map-wrap">
+                                    <svg class="geo-map-svg" viewBox="0 0 380 185" role="img" aria-label="Peta interaktif Yogyakarta (UGM) dan Kolaka (PT Satria Jaya Sultra)">
+                                        <text class="map-axis-label" x="6" y="12">1°N</text>
+                                        <text class="map-axis-label" x="6" y="96">4°S</text>
+                                        <text class="map-axis-label" x="6" y="177">9°S</text>
+                                        <text class="map-axis-label" x="92" y="178">110°E</text>
+                                        <text class="map-axis-label" x="184" y="178">115°E</text>
+                                        <text class="map-axis-label" x="278" y="178">120°E</text>
+
+                                        <!-- Layer Kontur Elevasi -->
+                                        <g class="map-contour-layer" fill="none" stroke="rgba(126, 227, 172, 0.35)" stroke-width="0.75">
+                                            <ellipse cx="300" cy="74" rx="46" ry="30"/>
+                                            <ellipse cx="300" cy="74" rx="31" ry="20"/>
+                                            <ellipse cx="300" cy="74" rx="17" ry="11"/>
+                                            <ellipse cx="97" cy="146" rx="42" ry="18"/>
+                                            <ellipse cx="97" cy="146" rx="26" ry="11"/>
+                                        </g>
+
+                                        <!-- Layer Grid Survei -->
+                                        <g class="map-grid-layer" stroke="rgba(255, 210, 125, 0.25)" stroke-width="0.6">
+                                            <line x1="0" y1="46" x2="380" y2="46"/>
+                                            <line x1="0" y1="92" x2="380" y2="92"/>
+                                            <line x1="0" y1="138" x2="380" y2="138"/>
+                                            <line x1="95" y1="0" x2="95" y2="185"/>
+                                            <line x1="190" y1="0" x2="190" y2="185"/>
+                                            <line x1="285" y1="0" x2="285" y2="185"/>
+                                        </g>
+
+                                        <g transform="translate(356, 22)">
+                                            <circle r="11" fill="rgba(6,13,24,0.75)" stroke="rgba(154,198,255,0.45)" stroke-width="0.8"/>
+                                            <polygon points="0,-7 2.5,0 0,-1.2 -2.5,0" fill="#6db0f2"/>
+                                            <text x="0" y="7" text-anchor="middle" font-family="Arial,Tahoma,sans-serif" font-size="6.5" fill="#d4e4f7">N</text>
+                                        </g>
+
+                                        <path class="map-island" d="M84,0 L226,0 L248,24 L216,40 L206,72 L172,77 L118,71 L87,50 Z"/>
+                                        <path class="map-island-focus" d="M7,129 L33,121 L63,129 L98,134 L139,138 L170,156 L154,160 L118,156 L98,151 L54,146 L18,140 Z"/>
+                                        <path class="map-island" d="M174,154 L192,155 L191,163 L176,161 Z"/>
+                                        <path class="map-island" d="M196,158 L210,158 L208,166 L197,165 Z"/>
+                                        <path class="map-island" d="M215,157 L252,156 L250,167 L216,165 Z"/>
+                                        <path class="map-island" d="M269,155 L322,151 L318,160 L269,162 Z"/>
+                                        <path class="map-island-focus" d="M286,4 L326,8 L358,4 L354,14 L318,16 L284,23 L299,28 L332,34 L308,40 L292,38 L306,63 L322,82 L315,97 L300,88 L286,64 L279,76 L279,109 L261,104 L262,50 L268,27 Z"/>
+
+                                        <path class="map-arc" d="M97,147 Q195,82 300,85"/>
+                                        <text class="map-axis-label" id="map-dist-label" x="195" y="102" text-anchor="middle" fill="#a8d1fc">±1.310 km</text>
+
+                                        <g transform="translate(22, 166)">
+                                            <line x1="0" y1="0" x2="46" y2="0" stroke="rgba(168,209,252,0.75)" stroke-width="1"/>
+                                            <line x1="0" y1="-3" x2="0" y2="2" stroke="rgba(168,209,252,0.75)" stroke-width="1"/>
+                                            <line x1="46" y1="-3" x2="46" y2="2" stroke="rgba(168,209,252,0.75)" stroke-width="1"/>
+                                            <text class="map-axis-label" x="0" y="-5">0</text>
+                                            <text class="map-axis-label" x="30" y="-5">250 km</text>
+                                        </g>
+
+                                        <g class="map-pin" id="pin-ugm" data-loc="ugm" transform="translate(97, 147)">
+                                            <circle class="map-pin-ring" r="9"/>
+                                            <circle class="map-pin-core" r="3.4"/>
+                                            <text class="map-label" x="-2" y="-12" text-anchor="middle">UGM</text>
+                                        </g>
+
+                                        <g class="map-pin active" id="pin-kolaka" data-loc="kolaka" transform="translate(300, 85)">
+                                            <circle class="map-pin-ring" r="10"/>
+                                            <circle class="map-pin-core" r="3.6"/>
+                                            <text class="map-label" x="0" y="-13" text-anchor="middle">Kolaka (SJS)</text>
+                                        </g>
+                                    </svg>
+                                </div>
+
+                                <div class="map-readout" id="map-readout">
+                                    <div>
+                                        <strong id="loc-name">Kolaka, Sulawesi Tenggara</strong><br>
+                                        <span id="loc-desc">PT Satria Jaya Sultra &middot; Administrasi</span>
+                                    </div>
+                                    <div class="map-readout-right">
+                                        <div id="loc-coord">04°03'24"S, 121°36'10"E</div>
+                                        <div id="loc-zone">UTM Zone 51S</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="compact-table">
+                            <div class="section-block-head">
+                                <h3>Arsip Pekerjaan</h3>
+                                <button type="button" class="section-link" data-page="pekerjaan">Lihat semua →</button>
+                            </div>
+                            <div id="home-files" class="file-table"></div>
+                        </section>
+                    </div>
+
+                    <!-- KOLOM KANAN: MAGANG DESKRIPTIF, KOMPETENSI, TO-DO -->
+                    <div class="home-col">
+                        <section>
+                            <div class="section-block-head">
+                                <h3>Tempat Magang</h3>
+                                <span class="section-tag">Sulawesi Tenggara</span>
+                            </div>
+                            <div class="internship-box">
+                                <div class="internship-head">
+                                    <div class="company-logo">
+                                        <img src="logo-sjs.png" alt="Logo PT Satria Jaya Sultra" onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: 'SJS' }))">
+                                    </div>
+                                    <div>
+                                        <h4>PT Satria Jaya Sultra</h4>
+                                        <span>Administrasi</span>
+                                    </div>
+                                </div>
+                                <p class="internship-loc">Jl. Poros Kolaka–Pomalaa, Kel. Lamekongga, Kec. Ngapa, Kab. Kolaka, Sulawesi Tenggara</p>
+                                <div class="internship-desc-title">Deskripsi pengalaman</div>
+                                <p class="internship-desc">
+                                    Dokumentasi kegiatan administrasi, pengelolaan berkas, dan pekerjaan pendukung selama pelaksanaan magang.
+                                </p>
+                                <div class="internship-meta">
+                                    <span>Koordinat: 04°03'24"S, 121°36'10"E</span>
+                                    <span>Zona: UTM 51S</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section>
+                            <div class="section-block-head">
+                                <h3>Perangkat &amp; Keterampilan</h3>
+                                <span class="section-tag">KPJ</span>
+                            </div>
+                            <div class="skill-section">
+                                <div>
+                                    <div class="skill-group-title">Software dan Pengolahan Data</div>
+                                    <ul class="skill-chips">
+                                        <li>ArcGIS</li>
+                                        <li>QGIS</li>
+                                        <li>Google Earth Engine</li>
+                                        <li>Agisoft Metashape</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <div class="skill-group-title">Survei &amp; Akuisisi Lapangan</div>
+                                    <ul class="skill-chips">
+                                        <li>Drone</li>
+                                        <li>GNSS</li>
+                                        <li>Theodolite</li>
+                                    </ul>
+                                </div>
+                                <p class="skill-note">
+                                    Digunakan untuk pemetaan lapangan, pengolahan citra satelit, fotogrametri udara, dan penyajian peta tematik.
+                                </p>
+                            </div>
+                        </section>
+
+                        <section>
+                            <div class="section-block-head">
+                                <h3>To-do Berjalan</h3>
+                                <button type="button" class="section-link" data-page="todo">Detail →</button>
+                            </div>
+                            <div id="home-todos" class="todo-list"></div>
+                        </section>
                     </div>
                 </div>
             </section>
@@ -181,7 +1749,7 @@
 
                 <div class="archive-toolbar">
                     <div class="filter-group">
-                        <label for="folder-filter">Folder</label>
+                        <label for="folder-filter">Folder:</label>
                         <select id="folder-filter">
                             <option value="Semua">Semua folder</option>
                         </select>
@@ -192,21 +1760,61 @@
                 <div id="archive-files" class="file-table"></div>
             </section>
 
-            <!-- TO-DO LIST (READ-ONLY) -->
+            <!-- TO-DO LIST (READ-ONLY, 2 KOLOM PENUH) -->
             <section class="page-section" id="page-todo">
                 <div class="page-intro">
                     <h2>To-do List</h2>
                     <p>Daftar kegiatan yang sedang dikerjakan (hanya dapat dilihat).</p>
                 </div>
-                <div class="todo-summary" id="todo-summary"></div>
-                <div class="todo-list" id="todo-list"></div>
+
+                <div class="todo-grid">
+                    <div>
+                        <div class="todo-toolbar">
+                            <div class="todo-tabs" role="tablist" aria-label="Filter status to-do">
+                                <button type="button" class="todo-tab active" data-todo-filter="all">Semua</button>
+                                <button type="button" class="todo-tab" data-todo-filter="pending">Belum</button>
+                                <button type="button" class="todo-tab" data-todo-filter="progress">Berjalan</button>
+                                <button type="button" class="todo-tab" data-todo-filter="done">Selesai</button>
+                            </div>
+                            <span class="todo-summary" id="todo-summary"></span>
+                        </div>
+                        <div class="todo-list" id="todo-list"></div>
+                    </div>
+
+                    <div class="progress-card">
+                        <div class="progress-head">
+                            <span>Ringkasan Progres</span>
+                            <span id="todo-percent">0%</span>
+                        </div>
+                        <div class="progress-track" aria-hidden="true">
+                            <div class="progress-fill" id="todo-progress-fill"></div>
+                        </div>
+                        <div class="progress-stats">
+                            <div class="progress-stat">
+                                <strong id="todo-count-pending">0</strong>
+                                <span>Belum</span>
+                            </div>
+                            <div class="progress-stat">
+                                <strong id="todo-count-progress">0</strong>
+                                <span>Berjalan</span>
+                            </div>
+                            <div class="progress-stat">
+                                <strong id="todo-count-done">0</strong>
+                                <span>Selesai</span>
+                            </div>
+                        </div>
+                        <p class="progress-note">
+                            Daftar ini bersifat hanya lihat. Pembaruan status dan kegiatan dilakukan langsung oleh pemilik halaman.
+                        </p>
+                    </div>
+                </div>
             </section>
 
             <!-- TERAKHIR DIBUKA -->
             <section class="page-section" id="page-terakhir">
                 <div class="page-intro">
                     <h2>Terakhir Dibuka</h2>
-                    <p>Riwayat berkas yang pernah kamu buka dari halaman ini.</p>
+                    <p>Riwayat berkas yang pernah dibuka dari halaman ini.</p>
                 </div>
                 <div id="recent-files" class="file-table"></div>
             </section>
@@ -233,7 +1841,7 @@
             <section class="page-section" id="page-kritik">
                 <div class="page-intro">
                     <h2>Kritik dan Saran</h2>
-                    <p>Sampaikan masukan atau laporan kendala langsung ke email pemilik halaman ini.</p>
+                    <p>Sampaikan masukan atau kendala langsung ke email pemilik halaman ini.</p>
                 </div>
 
                 <div class="feedback-layout">
@@ -242,12 +1850,17 @@
                         <h3>Kirim Masukan</h3>
                         <p>Pesan dari formulir akan diteruskan otomatis ke email di bawah ini.</p>
                         <a class="info-email" href="mailto:ayunadyafelicia@gmail.com">ayunadyafelicia@gmail.com</a>
+                        <div class="info-actions">
+                            <button type="button" class="info-btn" data-copy-email>Salin Email</button>
+                            <a class="info-btn"
+                               href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ayunadyafelicia@gmail.com"
+                               target="_blank" rel="noopener noreferrer">Buka Gmail</a>
+                        </div>
                     </div>
 
-                    <div class="card feedback-form-card">
+                    <div class="feedback-form-card">
                         <div id="feedback-form-container">
                             <form id="feedback-form" action="https://formsubmit.co/ayunadyafelicia@gmail.com" method="POST">
-                                <!-- Anti-spam tersembunyi -->
                                 <input type="text" name="_honey" id="feedback-honey" class="hp-field" tabindex="-1" autocomplete="off">
 
                                 <div class="form-row">
@@ -280,7 +1893,7 @@
 
                         <div class="success-message" id="success-message" role="status" hidden>
                             <div class="success-icon">
-                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                                <svg class="icon icon-md" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
                             </div>
                             <h3>Pesan berhasil terkirim</h3>
                             <p>Terima kasih atas masukan yang dikirimkan.</p>
@@ -291,14 +1904,688 @@
             </section>
 
             <footer class="main-footer">
-                <span>Felicia Ayunadya</span>
-                <span>Kartografi &amp; Penginderaan Jauh</span>
+                <span>Felicia Ayunadya &middot; Kartografi dan Penginderaan Jauh</span>
+                <span>Datum WGS 84 &middot; Yogyakarta (49S) &ndash; Kolaka (51S)</span>
             </footer>
 
         </div>
     </main>
 </div>
 
-<script src="app.js"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* LOKASI GEOGRAFIS (PETA INTERAKTIF) */
+const LOCATIONS = {
+    kolaka: {
+        name: "Kolaka, Sulawesi Tenggara",
+        desc: "PT Satria Jaya Sultra · Administrasi",
+        coord: `04°03'24"S, 121°36'10"E`,
+        zone: "UTM Zone 51S",
+        lat: -4.0567,
+        lon: 121.6028
+    },
+    ugm: {
+        name: "Yogyakarta, DIY",
+        desc: "Universitas Gadjah Mada · KPJ",
+        coord: `07°46'16"S, 110°22'40"E`,
+        zone: "UTM Zone 49S",
+        lat: -7.7711,
+        lon: 110.3778
+    }
+};
+
+/* DAFTAR FOLDER */
+const FOLDERS = [
+    "Pekerjaan",
+    "Project",
+    "Laporan Magang",
+    "Data dan Analisis"
+];
+
+/* DATA PEKERJAAN (satu folder dengan index.html) */
+const files = [
+    { name: "H. Dira.xlsx", folder: "Pekerjaan", description: "Dokumen pekerjaan magang" },
+    { name: "H. Iwan Ziyad (1).xlsx", folder: "Pekerjaan", description: "Dokumen pekerjaan magang" },
+    { name: "ST. 01 (L 8165 UO) Februari 2026.xlsx", folder: "Pekerjaan", description: "Dokumen pekerjaan magang" },
+    { name: "TS 33 Maret s.d Agustus 2026.xlsx", folder: "Pekerjaan", description: "Dokumen pekerjaan magang" },
+    { name: "TS 43 Agustus 2026.xlsx", folder: "Pekerjaan", description: "Dokumen pekerjaan magang" },
+    { name: "TS. 23 (DT 9418 DB) Februari 2026.xlsx", folder: "Pekerjaan", description: "Dokumen pekerjaan magang" }
+].map(item => ({
+    ...item,
+    type: detectFileType(item.name)
+}));
+
+/* DATA TO-DO LIST (READ-ONLY — hanya pemilik yang mengubah di kode ini)
+   status: "pending" (Belum), "progress" (Berjalan), "done" (Selesai) */
+const TODO_ITEMS = [
+    { text: "Input Data di Database SJS", status: "pending" },
+    { text: "Planner Management", status: "pending" }
+];
+
+const EMAIL_PENERIMA = "ayunadyafelicia@gmail.com";
+const FEEDBACK_ENDPOINT = `https://formsubmit.co/ajax/${EMAIL_PENERIMA}`;
+
+const STORAGE_KEYS = {
+    recent: "felicia_recent_files",
+    favorites: "felicia_favorite_files"
+};
+
+const ICONS = {
+    folder: `<svg class="icon icon-sm" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>`,
+    star: `<svg class="icon icon-sm" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.5 2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.8 6.7 19.6l1-5.8-4.2-4.1 5.9-.9Z"/></svg>`
+};
+
+let recentFiles = readArrayStorage(STORAGE_KEYS.recent);
+let favoriteFiles = readArrayStorage(STORAGE_KEYS.favorites);
+let activePage = "beranda";
+let lastNonSearchPage = "beranda";
+let todoFilter = "all";
+let successTimer = null;
+let toastTimer = null;
+
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+
+function readArrayStorage(key) {
+    try {
+        const value = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(value) ? value : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveStorage(key, value) {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+        console.warn("Penyimpanan browser tidak tersedia:", error);
+    }
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    }[ch]));
+}
+
+function padTwo(n) {
+    return String(n).padStart(2, "0");
+}
+
+function showToast(message) {
+    const el = $("#toast");
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+function calcDistanceKm(a, b) {
+    const R = 6371;
+    const toRad = d => (d * Math.PI) / 180;
+    const dLat = toRad(b.lat - a.lat);
+    const dLon = toRad(b.lon - a.lon);
+    const sinLat = Math.sin(dLat / 2);
+    const sinLon = Math.sin(dLon / 2);
+    const h = sinLat * sinLat + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * sinLon * sinLon;
+    return Math.round(2 * R * Math.asin(Math.sqrt(h)));
+}
+
+function selectLocation(key) {
+    const loc = LOCATIONS[key];
+    if (!loc) return;
+
+    $$(".map-pin").forEach(pin => pin.classList.toggle("active", pin.dataset.loc === key));
+    $$(".map-pin-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.loc === key));
+
+    if ($("#loc-name")) $("#loc-name").textContent = loc.name;
+    if ($("#loc-desc")) $("#loc-desc").textContent = loc.desc;
+    if ($("#loc-coord")) $("#loc-coord").textContent = loc.coord;
+    if ($("#loc-zone")) $("#loc-zone").textContent = loc.zone;
+}
+
+function selectMapLayer(layer) {
+    const showcase = $("#geo-showcase");
+    if (showcase) showcase.dataset.layer = layer;
+    $$(".geo-tab").forEach(tab => tab.classList.toggle("active", tab.dataset.layer === layer));
+}
+
+function initDistanceReadout() {
+    const km = calcDistanceKm(LOCATIONS.ugm, LOCATIONS.kolaka);
+    const formatted = new Intl.NumberFormat("id-ID").format(km) + " km";
+    if ($("#map-dist-label")) $("#map-dist-label").textContent = formatted;
+    if ($("#stat-distance")) $("#stat-distance").textContent = formatted;
+}
+
+function detectFileType(fileName) {
+    const lower = String(fileName).toLowerCase();
+    if (lower.endsWith(".xlsx") || lower.endsWith(".xls") || lower.endsWith(".csv")) return "excel";
+    if (lower.endsWith(".pdf")) return "pdf";
+    return "file";
+}
+
+function getFileBadge(type) {
+    const label = type === "excel" ? "XLS" : type === "pdf" ? "PDF" : "FILE";
+    return `<span class="file-badge ${escapeHTML(type)}">${label}</span>`;
+}
+
+function updateDate() {
+    const dateEl = $("#current-date");
+    if (dateEl) {
+        dateEl.textContent = new Intl.DateTimeFormat("id-ID", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        }).format(new Date());
+    }
+    const yearEl = $("#sidebar-year");
+    if (yearEl) {
+        yearEl.textContent = `WGS 84 · © ${new Date().getFullYear()}`;
+    }
+}
+
+function updateCounters() {
+    const activeFavs = favoriteFiles.filter(name => files.some(f => f.name === name)).length;
+
+    const fileCount = $("#count-files");
+    if (fileCount) fileCount.textContent = files.length ? String(files.length) : "";
+
+    const favCount = $("#count-favorite");
+    if (favCount) favCount.textContent = activeFavs ? String(activeFavs) : "";
+
+    if ($("#stat-files")) $("#stat-files").textContent = padTwo(files.length);
+    if ($("#stat-favorites")) $("#stat-favorites").textContent = padTwo(activeFavs);
+    if ($("#stat-todos")) $("#stat-todos").textContent = padTwo(TODO_ITEMS.length);
+}
+
+function renderFolderControls() {
+    const sidebarFolders = $("#sidebar-folders");
+    if (sidebarFolders) {
+        sidebarFolders.innerHTML = FOLDERS.map(folder => `
+            <button type="button" class="folder-link" data-folder="${escapeHTML(folder)}">
+                ${ICONS.folder}
+                <span>${escapeHTML(folder)}</span>
+            </button>
+        `).join("");
+    }
+
+    const filterSelect = $("#folder-filter");
+    if (filterSelect) {
+        const previous = filterSelect.value || "Semua";
+        filterSelect.innerHTML = [
+            `<option value="Semua">Semua folder</option>`,
+            ...FOLDERS.map(folder => `<option value="${escapeHTML(folder)}">${escapeHTML(folder)}</option>`)
+        ].join("");
+        filterSelect.value = FOLDERS.includes(previous) ? previous : "Semua";
+    }
+}
+
+function showPage(pageName, options = {}) {
+    activePage = pageName;
+    if (!options.isSearch) lastNonSearchPage = pageName;
+
+    $$(".page-section").forEach(section => {
+        section.classList.toggle("active", section.id === `page-${pageName}`);
+    });
+
+    $$(".nav-item[data-page]").forEach(button => {
+        const isCurrent = button.dataset.page === pageName;
+        button.classList.toggle("active", isCurrent);
+        if (isCurrent) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+    });
+
+    if (pageName !== "folder") {
+        $$(".folder-link").forEach(button => button.classList.remove("selected"));
+    }
+
+    const titles = {
+        beranda: "Beranda",
+        pekerjaan: "Pekerjaan",
+        todo: "To-do List",
+        terakhir: "Terakhir Dibuka",
+        berbintang: "Berbintang",
+        kritik: "Kritik dan Saran",
+        folder: $("#folder-page-title")?.textContent || "Folder"
+    };
+
+    const title = $("#page-title");
+    if (title) title.textContent = options.customTitle || titles[pageName] || "Beranda";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function createFileRow(file) {
+    const isStarred = favoriteFiles.includes(file.name);
+    return `
+        <article class="file-row">
+            <div class="file-name-cell">
+                ${getFileBadge(file.type)}
+                <span class="file-name">${escapeHTML(file.name)}</span>
+            </div>
+            <span class="file-folder-tag">${escapeHTML(file.folder)}</span>
+            <span class="file-desc">${escapeHTML(file.description)}</span>
+            <div class="file-actions">
+                <button
+                    type="button"
+                    class="favorite-button ${isStarred ? "starred" : ""}"
+                    data-favorite="${escapeHTML(file.name)}"
+                    title="${isStarred ? "Hapus dari berbintang" : "Tambahkan ke berbintang"}"
+                    aria-label="${isStarred ? "Hapus bintang" : "Beri bintang"} ${escapeHTML(file.name)}"
+                    aria-pressed="${isStarred}"
+                >
+                    ${ICONS.star}
+                </button>
+                <button type="button" class="file-open" data-open="${escapeHTML(file.name)}">Buka</button>
+            </div>
+        </article>
+    `;
+}
+
+function renderFiles(containerId, data, emptyTitle = "Belum ada berkas", emptyText = "Belum ada file yang ditampilkan.") {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    if (!data || data.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <strong>${escapeHTML(emptyTitle)}</strong>
+                <p>${escapeHTML(emptyText)}</p>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = `
+        <div class="file-table-head" aria-hidden="true">
+            <span>Nama Berkas</span>
+            <span>Folder</span>
+            <span class="file-col-desc">Keterangan</span>
+            <span>Aksi</span>
+        </div>
+        ${data.map(createFileRow).join("")}
+    `;
+}
+
+function filterFiles(selected) {
+    return selected === "Semua" ? files : files.filter(file => file.folder === selected);
+}
+
+function updateArchiveView() {
+    const selected = $("#folder-filter")?.value || "Semua";
+    const list = filterFiles(selected);
+    renderFiles("archive-files", list, "Folder kosong", `Belum ada berkas di folder "${selected}".`);
+    const meta = $("#archive-description");
+    if (meta) meta.textContent = `${list.length} berkas`;
+}
+
+function renderAllFiles() {
+    const findByName = name => files.find(file => file.name === name);
+    renderFiles("home-files", files, "Belum ada berkas", "Daftar berkas akan tampil di sini.");
+    updateArchiveView();
+    renderFiles(
+        "recent-files",
+        recentFiles.map(findByName).filter(Boolean),
+        "Belum ada riwayat",
+        "Berkas yang pernah dibuka akan muncul di sini."
+    );
+    renderFiles(
+        "favorite-files",
+        favoriteFiles.map(findByName).filter(Boolean),
+        "Belum ada berkas berbintang",
+        "Klik ikon bintang pada berkas untuk menandainya sebagai penting."
+    );
+
+    if (activePage === "folder") {
+        const currentFolder = $("#folder-page-title")?.textContent;
+        if (currentFolder) {
+            renderFiles(
+                "folder-files",
+                files.filter(file => file.folder === currentFolder),
+                "Folder kosong",
+                `Belum ada berkas di folder "${currentFolder}".`
+            );
+        }
+    }
+    updateCounters();
+}
+
+function renderTodos() {
+    const statusLabels = {
+        pending: "Belum",
+        progress: "Berjalan",
+        done: "Selesai"
+    };
+
+    const renderListInto = (container, items) => {
+        if (!container) return;
+        if (items.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <strong>Tidak ada kegiatan</strong>
+                    <p>Tidak ada tugas dengan status ini.</p>
+                </div>
+            `;
+            return;
+        }
+        container.innerHTML = items.map(item => {
+            const status = statusLabels[item.status] ? item.status : "pending";
+            return `
+                <div class="todo-item status-${status}">
+                    <span class="todo-dot" aria-hidden="true"></span>
+                    <span class="todo-text">${escapeHTML(item.text)}</span>
+                    <span class="todo-status-badge">${statusLabels[status]}</span>
+                </div>
+            `;
+        }).join("");
+    };
+
+    renderListInto($("#home-todos"), TODO_ITEMS);
+
+    const pendingCount = TODO_ITEMS.filter(item => item.status === "pending").length;
+    const progressCount = TODO_ITEMS.filter(item => item.status === "progress").length;
+    const doneCount = TODO_ITEMS.filter(item => item.status === "done").length;
+    const percent = TODO_ITEMS.length ? Math.round((doneCount / TODO_ITEMS.length) * 100) : 0;
+
+    if ($("#todo-count-pending")) $("#todo-count-pending").textContent = String(pendingCount);
+    if ($("#todo-count-progress")) $("#todo-count-progress").textContent = String(progressCount);
+    if ($("#todo-count-done")) $("#todo-count-done").textContent = String(doneCount);
+    if ($("#todo-percent")) $("#todo-percent").textContent = `${percent}%`;
+    if ($("#todo-progress-fill")) $("#todo-progress-fill").style.width = `${percent}%`;
+
+    const filtered = todoFilter === "all"
+        ? TODO_ITEMS
+        : TODO_ITEMS.filter(item => item.status === todoFilter);
+
+    if ($("#todo-summary")) {
+        $("#todo-summary").textContent = `${filtered.length} tampil · ${doneCount}/${TODO_ITEMS.length} selesai`;
+    }
+
+    $$(".todo-tab").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.todoFilter === todoFilter);
+    });
+
+    renderListInto($("#todo-list"), filtered);
+}
+
+function openFile(fileName) {
+    const file = files.find(item => item.name === fileName);
+    if (!file) return;
+
+    recentFiles = [fileName, ...recentFiles.filter(name => name !== fileName)].slice(0, 10);
+    saveStorage(STORAGE_KEYS.recent, recentFiles);
+    renderAllFiles();
+
+    window.open(`./${encodeURIComponent(file.name)}`, "_blank", "noopener,noreferrer");
+}
+
+function toggleFavorite(fileName) {
+    const adding = !favoriteFiles.includes(fileName);
+    favoriteFiles = adding
+        ? [...favoriteFiles, fileName]
+        : favoriteFiles.filter(name => name !== fileName);
+
+    saveStorage(STORAGE_KEYS.favorites, favoriteFiles);
+    renderAllFiles();
+    showToast(adding ? "Ditambahkan ke Berbintang" : "Dihapus dari Berbintang");
+}
+
+function openFolder(folderName) {
+    const title = $("#folder-page-title");
+    if (title) title.textContent = folderName;
+
+    const list = files.filter(file => file.folder === folderName);
+    const desc = $("#folder-page-desc");
+    if (desc) desc.textContent = `${list.length} berkas di dalam folder ini.`;
+
+    renderFiles("folder-files", list, "Folder kosong", `Belum ada berkas di folder "${folderName}".`);
+
+    $$(".folder-link").forEach(button => {
+        button.classList.toggle("selected", button.dataset.folder === folderName);
+    });
+
+    showPage("folder", { customTitle: folderName });
+}
+
+async function copyEmail() {
+    try {
+        await navigator.clipboard.writeText(EMAIL_PENERIMA);
+        showToast("Email disalin");
+    } catch {
+        const temp = document.createElement("textarea");
+        temp.value = EMAIL_PENERIMA;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        temp.remove();
+        showToast("Email disalin");
+    }
+}
+
+document.addEventListener("click", event => {
+    const layerTrigger = event.target.closest("[data-layer]");
+    if (layerTrigger) {
+        selectMapLayer(layerTrigger.dataset.layer);
+        return;
+    }
+
+    const locTrigger = event.target.closest("[data-loc]");
+    if (locTrigger) {
+        selectLocation(locTrigger.dataset.loc);
+        return;
+    }
+
+    const pageButton = event.target.closest("[data-page]");
+    if (pageButton) {
+        if ($("#global-search")) $("#global-search").value = "";
+        showPage(pageButton.dataset.page);
+        if (pageButton.dataset.page === "pekerjaan") updateArchiveView();
+        return;
+    }
+
+    const folderButton = event.target.closest("[data-folder]");
+    if (folderButton) {
+        if ($("#global-search")) $("#global-search").value = "";
+        openFolder(folderButton.dataset.folder);
+        return;
+    }
+
+    const openButton = event.target.closest("[data-open]");
+    if (openButton) {
+        openFile(openButton.dataset.open);
+        return;
+    }
+
+    const favoriteButton = event.target.closest("[data-favorite]");
+    if (favoriteButton) {
+        toggleFavorite(favoriteButton.dataset.favorite);
+        return;
+    }
+
+    const todoTab = event.target.closest("[data-todo-filter]");
+    if (todoTab) {
+        todoFilter = todoTab.dataset.todoFilter;
+        renderTodos();
+        return;
+    }
+
+    if (event.target.closest("[data-copy-email]")) {
+        copyEmail();
+    }
+});
+
+$("#folder-filter")?.addEventListener("change", () => {
+    if ($("#global-search")) $("#global-search").value = "";
+    updateArchiveView();
+});
+
+$("#global-search")?.addEventListener("input", event => {
+    const keyword = event.target.value.toLowerCase().trim();
+    if (!keyword) {
+        renderAllFiles();
+        showPage(lastNonSearchPage === "folder" ? "pekerjaan" : lastNonSearchPage);
+        return;
+    }
+
+    const results = files.filter(file =>
+        `${file.name} ${file.folder} ${file.description}`.toLowerCase().includes(keyword)
+    );
+
+    showPage("pekerjaan", { isSearch: true, customTitle: "Hasil Pencarian" });
+    if ($("#archive-description")) $("#archive-description").textContent = `${results.length} hasil`;
+    renderFiles("archive-files", results, "Tidak ditemukan", "Coba kata kunci lain.");
+});
+
+document.addEventListener("keydown", event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        $("#global-search")?.focus();
+    }
+
+    if (event.key === "Escape") {
+        const search = $("#global-search");
+        if (search && document.activeElement === search) {
+            search.value = "";
+            search.blur();
+            renderAllFiles();
+            showPage(lastNonSearchPage === "folder" ? "pekerjaan" : lastNonSearchPage);
+        }
+    }
+});
+
+/* KRITIK DAN SARAN */
+const feedbackForm = $("#feedback-form");
+const feedbackContainer = $("#feedback-form-container");
+const successMessage = $("#success-message");
+const feedbackStatus = $("#feedback-status");
+const submitButton = $("#submit-feedback");
+const feedbackReset = $("#feedback-reset");
+
+function buildGmailFallback(name, email, type, message) {
+    const subject = `[${type}] Masukan dari ${name}`;
+    const body = `Nama: ${name}\nEmail: ${email}\nJenis: ${type}\n\nPesan:\n${message}`;
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL_PENERIMA)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function showFeedbackError(message, gmailUrl) {
+    if (!feedbackStatus) return;
+    feedbackStatus.innerHTML = `
+        <span>${escapeHTML(message)}</span>
+        <br>
+        <a class="fallback-link" href="${gmailUrl}" target="_blank" rel="noopener noreferrer">Kirim langsung lewat Gmail</a>
+    `;
+}
+
+function resetFeedbackView() {
+    if (successTimer) {
+        clearTimeout(successTimer);
+        successTimer = null;
+    }
+    if (successMessage) successMessage.hidden = true;
+    if (feedbackContainer) feedbackContainer.hidden = false;
+    if (feedbackStatus) feedbackStatus.innerHTML = "";
+}
+
+feedbackReset?.addEventListener("click", resetFeedbackView);
+
+feedbackForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!feedbackForm.reportValidity()) return;
+
+    if ($("#feedback-honey")?.value) {
+        feedbackForm.reset();
+        feedbackContainer.hidden = true;
+        successMessage.hidden = false;
+        return;
+    }
+
+    const name = $("#feedback-name").value.trim();
+    const email = $("#feedback-email").value.trim();
+    const type = $("#feedback-type").value;
+    const message = $("#feedback-message").value.trim();
+    const gmailUrl = buildGmailFallback(name, email, type, message);
+
+    if (window.location.protocol === "file:") {
+        showFeedbackError(
+            "Form otomatis tidak bisa jalan lewat file://. Buka lewat GitHub Pages / hosting, atau kirim lewat Gmail di bawah.",
+            gmailUrl
+        );
+        return;
+    }
+
+    const originalText = submitButton.textContent;
+    submitButton.disabled = true;
+    submitButton.textContent = "Mengirim...";
+    feedbackStatus.innerHTML = "";
+
+    try {
+        const response = await fetch(FEEDBACK_ENDPOINT, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({
+                name,
+                email,
+                jenis_pesan: type,
+                message,
+                _subject: `Kritik dan Saran - ${type} (${name})`,
+                _template: "table",
+                _captcha: "false",
+                _honey: ""
+            })
+        });
+
+        const result = await response.json().catch(() => ({}));
+        const isSuccess = response.ok && String(result.success).toLowerCase() === "true";
+
+        if (!isSuccess) {
+            const serverMsg = String(result.message || "");
+            if (serverMsg.toLowerCase().includes("activation")) {
+                throw new Error("FormSubmit belum diaktifkan. Cek inbox atau Spam ayunadyafelicia@gmail.com lalu klik 'Activate Form'.");
+            }
+            throw new Error(serverMsg || "Pesan belum berhasil dikirim.");
+        }
+
+        feedbackForm.reset();
+        feedbackContainer.hidden = true;
+        successMessage.hidden = false;
+        showToast("Pesan terkirim");
+
+        if (successTimer) clearTimeout(successTimer);
+        successTimer = setTimeout(resetFeedbackView, 6000);
+    } catch (error) {
+        console.error("Feedback error:", error);
+        showFeedbackError(error.message || "Gagal terhubung ke layanan email.", gmailUrl);
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = originalText;
+    }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    updateDate();
+    initDistanceReadout();
+    selectLocation("kolaka");
+    renderFolderControls();
+    renderAllFiles();
+    renderTodos();
+    showPage("beranda");
+});
+</script>
 </body>
 </html>
+```
+
+> Ganti seluruh isi `index.html` di GitHub repo `workspace`, commit, tunggu ±1 menit, lalu tekan **`Ctrl + Shift + R`**.
