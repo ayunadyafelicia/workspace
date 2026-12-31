@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Arsip pekerjaan dan dokumentasi magang Felicia Ayunadya.">
-    <title>Felicia Ayunadya — Arsip & Dokumentasi</title>
+    <meta name="description" content="Felicia Ayunadya - Dokumentasi pekerjaan dan pengalaman magang.">
+    <title>Felicia Ayunadya</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,12 +13,15 @@
 
     <aside class="sidebar" id="sidebar">
         <div class="brand">
-            <strong>Felicia Ayunadya</strong>
-            <span>Kartografi &amp; Penginderaan Jauh</span>
+            <div class="brand-mark">F</div>
+            <div class="brand-text">
+                <strong>Felicia Ayunadya</strong>
+                <span>Kartografi &amp; Penginderaan Jauh</span>
+            </div>
         </div>
 
         <nav class="sidebar-nav" aria-label="Menu utama">
-            <div class="menu-heading">Menu</div>
+            <div class="menu-heading">Menu Utama</div>
             <button type="button" class="nav-item active" data-page="beranda" aria-current="page">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></svg>
                 <span>Beranda</span>
@@ -31,7 +34,6 @@
             <button type="button" class="nav-item" data-page="todo">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 4.8M3.5 12l1.2 1.2L7 10.8M3.5 18l1.2 1.2L7 16.8"/></svg>
                 <span>To-do List</span>
-                <span class="nav-count" id="count-todo"></span>
             </button>
             <button type="button" class="nav-item" data-page="terakhir">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -50,13 +52,13 @@
         </div>
 
         <div class="sidebar-contact">
-            <div class="menu-heading">Kontak</div>
+            <span class="contact-title">Kontak</span>
             <a class="contact-email" href="mailto:ayunadyafelicia@gmail.com">ayunadyafelicia@gmail.com</a>
             <a class="contact-link"
                href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ayunadyafelicia@gmail.com"
                target="_blank" rel="noopener noreferrer">
                 Kirim lewat Gmail
-                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
             </a>
         </div>
 
@@ -64,17 +66,19 @@
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
             <span>Kritik dan Saran</span>
         </button>
+
+        <div class="sidebar-bottom" id="sidebar-year"></div>
     </aside>
 
     <main class="main-content">
 
         <header class="topbar">
-            <div class="topbar-title">
+            <div class="topbar-left">
                 <h1 id="page-title">Beranda</h1>
                 <span class="date-label" id="current-date"></span>
             </div>
             <div class="search-box">
-                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <svg class="icon icon-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                 <input type="search" id="global-search" placeholder="Cari file atau folder..." aria-label="Cari file atau folder">
             </div>
         </header>
@@ -84,23 +88,23 @@
             <!-- BERANDA -->
             <section class="page-section active" id="page-beranda">
 
-                <div class="intro-block">
+                <div class="page-intro">
                     <h2>Halo, saya Felicia Ayunadya.</h2>
-                    <p>Halaman ini saya pakai untuk menyimpan arsip pekerjaan, catatan tugas, dan dokumentasi selama kegiatan magang.</p>
+                    <p>Dokumentasi pekerjaan, berkas magang, dan daftar kegiatan yang sedang berjalan.</p>
                 </div>
 
                 <!-- PROFIL -->
                 <div class="profile-card">
-                    <div class="profile-grid-strip" aria-hidden="true"></div>
+                    <div class="profile-cover" aria-hidden="true"></div>
                     <div class="profile-body">
                         <div class="profile-head">
-                            <!-- Ganti isi div ini dengan <img src="foto.jpg" alt="Felicia Ayunadya"> jika mau pakai foto -->
+                            <!-- Ganti isi div ini dengan <img src="foto.jpg" alt="Felicia Ayunadya"> jika ingin memakai foto -->
                             <div class="profile-avatar">FA</div>
-                            <div>
+                            <div class="profile-title">
                                 <h3>Felicia Ayunadya</h3>
-                                <p class="profile-sub">Mahasiswa Kartografi dan Penginderaan Jauh, Universitas Gadjah Mada</p>
+                                <p>Kartografi dan Penginderaan Jauh &middot; Universitas Gadjah Mada</p>
                             </div>
-                            <span class="status-tag">Mahasiswa Aktif</span>
+                            <span class="status-badge">Mahasiswa Aktif</span>
                         </div>
 
                         <dl class="profile-details">
@@ -117,20 +121,20 @@
                                 <dd>GIS, Penginderaan Jauh, Survei Pemetaan</dd>
                             </div>
                             <div class="detail-item">
-                                <dt>Lokasi Magang</dt>
+                                <dt>Perusahaan</dt>
                                 <dd>PT Satria Jaya Sultra</dd>
                             </div>
                         </dl>
                     </div>
                 </div>
 
-                <!-- RINGKASAN ARSIP -->
+                <!-- SKILL -->
                 <div class="content-section">
                     <div class="section-heading">
                         <h3>Skill dan Perangkat</h3>
                     </div>
                     <div class="skill-grid">
-                        <div class="panel">
+                        <div class="card skill-card">
                             <h4>Software dan Pengolahan Data</h4>
                             <ul class="skill-list">
                                 <li>ArcGIS</li>
@@ -139,8 +143,8 @@
                                 <li>Agisoft Metashape</li>
                             </ul>
                         </div>
-                        <div class="panel">
-                            <h4>Survei Lapangan</h4>
+                        <div class="card skill-card">
+                            <h4>Surveyor</h4>
                             <ul class="skill-list">
                                 <li>Drone</li>
                                 <li>GNSS</li>
@@ -155,13 +159,13 @@
                     <div class="section-heading">
                         <h3>Tempat Magang</h3>
                     </div>
-                    <div class="company-card">
+                    <div class="card company-card">
                         <div class="company-logo">
                             <img src="logo-sjs.png" alt="Logo PT Satria Jaya Sultra" onerror="this.replaceWith(Object.assign(document.createElement('span'), { textContent: 'SJS' }))">
                         </div>
                         <div class="company-info">
                             <h4>PT Satria Jaya Sultra</h4>
-                            <p class="company-role">Bagian Administrasi</p>
+                            <p class="company-role">Administrasi</p>
                             <p class="company-address">Jl. Poros Kolaka–Pomalaa, Kel. Lamekongga, Kec. Ngapa, Kab. Kolaka, Sulawesi Tenggara</p>
                         </div>
                     </div>
@@ -170,14 +174,14 @@
 
             <!-- PEKERJAAN -->
             <section class="page-section" id="page-pekerjaan">
-                <div class="intro-block">
-                    <h2>Arsip Pekerjaan</h2>
-                    <p>Daftar dokumen Excel yang tersimpan di folder ini. Klik <strong>Buka</strong> untuk membuka file di tab baru.</p>
+                <div class="page-intro">
+                    <h2>Pekerjaan</h2>
+                    <p>Dokumentasi berkas pekerjaan yang tersimpan. Klik <strong>Buka</strong> untuk membuka file di tab baru.</p>
                 </div>
 
                 <div class="archive-toolbar">
                     <div class="filter-group">
-                        <label for="folder-filter">Folder:</label>
+                        <label for="folder-filter">Folder</label>
                         <select id="folder-filter">
                             <option value="Semua">Semua folder</option>
                         </select>
@@ -185,70 +189,67 @@
                     <span class="result-meta" id="archive-description"></span>
                 </div>
 
-                <div id="archive-files" class="file-list-wrap"></div>
+                <div id="archive-files" class="file-table"></div>
             </section>
 
-            <!-- TO-DO LIST -->
+            <!-- TO-DO LIST (READ-ONLY) -->
             <section class="page-section" id="page-todo">
-                <div class="intro-block">
+                <div class="page-intro">
                     <h2>To-do List</h2>
-                    <p>Catatan kegiatan yang sedang dikerjakan. Perubahan tersimpan otomatis di browser ini.</p>
+                    <p>Daftar kegiatan yang sedang dikerjakan (hanya dapat dilihat).</p>
                 </div>
-
-                <form class="todo-form" id="todo-form">
-                    <input type="text" id="todo-input" placeholder="Tambah tugas baru..." aria-label="Tambah tugas baru" required>
-                    <button type="submit" class="btn-primary">Tambah</button>
-                </form>
-
-                <div class="todo-meta" id="todo-summary"></div>
+                <div class="todo-summary" id="todo-summary"></div>
                 <div class="todo-list" id="todo-list"></div>
             </section>
 
             <!-- TERAKHIR DIBUKA -->
             <section class="page-section" id="page-terakhir">
-                <div class="intro-block">
+                <div class="page-intro">
                     <h2>Terakhir Dibuka</h2>
-                    <p>Riwayat hingga 10 berkas yang terakhir kali kamu buka dari halaman ini.</p>
+                    <p>Riwayat berkas yang pernah kamu buka dari halaman ini.</p>
                 </div>
-                <div id="recent-files" class="file-list-wrap"></div>
+                <div id="recent-files" class="file-table"></div>
             </section>
 
             <!-- BERBINTANG -->
             <section class="page-section" id="page-berbintang">
-                <div class="intro-block">
+                <div class="page-intro">
                     <h2>Berbintang</h2>
-                    <p>Berkas yang ditandai penting agar lebih cepat dicari kembali.</p>
+                    <p>Kumpulan berkas yang ditandai penting.</p>
                 </div>
-                <div id="favorite-files" class="file-list-wrap"></div>
+                <div id="favorite-files" class="file-table"></div>
             </section>
 
             <!-- FOLDER -->
             <section class="page-section" id="page-folder">
-                <div class="intro-block">
+                <div class="page-intro">
                     <h2 id="folder-page-title">Folder</h2>
                     <p id="folder-page-desc">Daftar berkas di dalam folder ini.</p>
                 </div>
-                <div id="folder-files" class="file-list-wrap"></div>
+                <div id="folder-files" class="file-table"></div>
             </section>
 
             <!-- KRITIK DAN SARAN -->
             <section class="page-section" id="page-kritik">
-                <div class="intro-block">
+                <div class="page-intro">
                     <h2>Kritik dan Saran</h2>
-                    <p>Kalau ada masukan atau laporan kendala soal halaman ini, silakan kirim melalui form di bawah.</p>
+                    <p>Sampaikan masukan atau laporan kendala langsung ke email pemilik halaman ini.</p>
                 </div>
 
                 <div class="feedback-layout">
-                    <div class="feedback-info panel">
-                        <h4>Kontak langsung</h4>
-                        <p>Pesan dari formulir akan diteruskan ke email:</p>
-                        <a href="mailto:ayunadyafelicia@gmail.com" class="feedback-email">ayunadyafelicia@gmail.com</a>
-                        <p class="feedback-note">Jika form sedang tidak bisa mengirim (misalnya karena dibuka langsung dari file lokal tanpa server), kamu bisa langsung klik alamat email di atas.</p>
+                    <div class="feedback-info">
+                        <span class="info-label">Kontak Langsung</span>
+                        <h3>Kirim Masukan</h3>
+                        <p>Pesan dari formulir akan diteruskan otomatis ke email di bawah ini.</p>
+                        <a class="info-email" href="mailto:ayunadyafelicia@gmail.com">ayunadyafelicia@gmail.com</a>
                     </div>
 
-                    <div class="panel feedback-form-card">
+                    <div class="card feedback-form-card">
                         <div id="feedback-form-container">
-                            <form id="feedback-form">
+                            <form id="feedback-form" action="https://formsubmit.co/ayunadyafelicia@gmail.com" method="POST">
+                                <!-- Anti-spam tersembunyi -->
+                                <input type="text" name="_honey" id="feedback-honey" class="hp-field" tabindex="-1" autocomplete="off">
+
                                 <div class="form-row">
                                     <div class="form-group">
                                         <label for="feedback-name">Nama</label>
@@ -260,9 +261,9 @@
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label for="feedback-type">Kategori</label>
+                                    <label for="feedback-type">Jenis Pesan</label>
                                     <select id="feedback-type" name="jenis_pesan" required>
-                                        <option value="" disabled selected>Pilih kategori</option>
+                                        <option value="" disabled selected>Pilih jenis pesan</option>
                                         <option value="Kritik">Kritik</option>
                                         <option value="Saran">Saran</option>
                                         <option value="Apresiasi">Apresiasi</option>
@@ -270,16 +271,19 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="feedback-message">Pesan</label>
-                                    <textarea id="feedback-message" name="message" rows="5" placeholder="Tulis pesan kamu di sini..." required></textarea>
+                                    <textarea id="feedback-message" name="message" rows="4" placeholder="Tuliskan kritik atau saran di sini..." required></textarea>
                                 </div>
                                 <button type="submit" class="btn-primary submit-button" id="submit-feedback">Kirim Pesan</button>
-                                <p class="form-status" id="feedback-status" aria-live="polite"></p>
+                                <div class="form-status" id="feedback-status" aria-live="polite"></div>
                             </form>
                         </div>
 
                         <div class="success-message" id="success-message" role="status" hidden>
-                            <h3>Pesan terkirim</h3>
-                            <p>Terima kasih sudah menyampaikan masukan.</p>
+                            <div class="success-icon">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                            </div>
+                            <h3>Pesan berhasil terkirim</h3>
+                            <p>Terima kasih atas masukan yang dikirimkan.</p>
                             <button type="button" class="btn-secondary" id="feedback-reset">Kirim pesan lain</button>
                         </div>
                     </div>
@@ -288,7 +292,7 @@
 
             <footer class="main-footer">
                 <span>Felicia Ayunadya</span>
-                <span id="footer-year"></span>
+                <span>Kartografi &amp; Penginderaan Jauh</span>
             </footer>
 
         </div>
